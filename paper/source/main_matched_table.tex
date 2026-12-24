@@ -1,0 +1,24 @@
+\begin{table}[t]
+\begin{insetPassage}
+\caption{Matched original-protocol comparison. Each method has 15 shape--seed streams and 450 episodes. The first four methods were rerun together; CoTTA-style WM adds 15 matched runs.}
+\label{tab:matched-five-methods}
+\vspace{3pt}
+\centering
+\small
+\color[HTML]{192E42}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\noalign{\vskip 0pt\begingroup\color[HTML]{192E42}\hrule height 0.8pt\endgroup\vskip 2pt}
+  \textcolor[HTML]{0C746D}{\textbf{Method}} & \textcolor[HTML]{0C746D}{\textbf{Successes / episodes}} & \textcolor[HTML]{0C746D}{\textbf{SR@30}} \\
+\noalign{\vskip 2pt\begingroup\color[HTML]{0C746D}\hrule height 0.55pt\endgroup\vskip 2pt}
+  Frozen & 128/450 & 28.4\% \\
+  Episode-reset AdaJEPA & 197/450 & 43.8\% \\
+  Naive persistent AdaJEPA & 168/450 & 37.3\% \\
+  CUG-JEPA & 193/450 & 42.9\% \\
+  CoTTA-style WM & 126/450 & 28.0\% \\
+\noalign{\vskip 2pt\begingroup\color[HTML]{192E42}\hrule height 0.65pt\endgroup\vskip 0pt}
+\end{tabular*}
+\par
+\end{insetPassage}
+\end{table}

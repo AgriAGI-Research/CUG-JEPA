@@ -1,0 +1,30 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: main.tex:53: Underfull \hbox (badness 4291) in paragraph at lines 53--53
+warning: main.tex:256: Underfull \vbox (badness 7832) has occurred while \output is active
+warning: main.tex:293: Underfull \hbox (badness 10000) in paragraph at lines 292--293
+warning: appendix_cotta.tex:18: Underfull \hbox (badness 1436) in paragraph at lines 17--18
+note: Running BibTeX on main.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: main.tex:53: Underfull \hbox (badness 4291) in paragraph at lines 53--53
+warning: main.tex:256: Underfull \vbox (badness 7832) has occurred while \output is active
+warning: main.tex:293: Underfull \hbox (badness 10000) in paragraph at lines 292--293
+warning: appendix_cotta.tex:18: Underfull \hbox (badness 1436) in paragraph at lines 17--18
+note: Rerunning TeX because "main.aux" changed ...
+warning: main.tex:53: Underfull \hbox (badness 4291) in paragraph at lines 53--53
+warning: main.tex:79: Underfull \vbox (badness 4013) has occurred while \output is active
+warning: main.tex:216: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:233: Underfull \vbox (badness 4505) has occurred while \output is active
+warning: main.tex:293: Underfull \hbox (badness 10000) in paragraph at lines 292--293
+warning: appendix_cotta.tex:18: Underfull \hbox (badness 1436) in paragraph at lines 17--18
+note: Rerunning TeX because "main.aux" changed ...
+warning: main.tex:53: Underfull \hbox (badness 4291) in paragraph at lines 53--53
+warning: main.tex:79: Underfull \vbox (badness 4013) has occurred while \output is active
+warning: main.tex:216: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:233: Underfull \vbox (badness 4505) has occurred while \output is active
+warning: main.tex:293: Underfull \hbox (badness 10000) in paragraph at lines 292--293
+warning: appendix_cotta.tex:18: Underfull \hbox (badness 1436) in paragraph at lines 17--18
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1.2157964706420898 MiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

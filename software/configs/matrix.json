@@ -1,0 +1,21 @@
+{
+  "shapes": [
+    "I",
+    "small_tee",
+    "square"
+  ],
+  "seeds": [
+    100,
+    200,
+    300,
+    400,
+    500
+  ],
+  "methods": [
+    "frozen",
+    "reset",
+    "persistent",
+    "cug",
+    "cotta_style_wm"
+  ]
+}

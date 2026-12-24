@@ -1,0 +1,100 @@
+/* v0.2. The table includes all estimates as text even when the plot is hidden. */
+details.supplement {
+  --sup-line: #d4dfe4;
+  --sup-muted: #486074;
+  --sup-teal: #0c746d;
+  margin: 32px auto;
+  color: #192e42;
+  background: #fff;
+  border-block: 1px solid var(--sup-line);
+  border-radius: 0;
+  text-align: left;
+  scroll-margin-top: 88px;
+}
+details.supplement > summary {
+  display: list-item;
+  min-height: 48px;
+  padding: 16px clamp(8px, 2vw, 22px);
+  color: var(--sup-teal);
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.45;
+  font-weight: 650;
+  cursor: pointer;
+}
+.supplement > summary::marker { color: var(--sup-teal); }
+.supplement > summary:hover, .supplement[open] > summary { background: #eff4f8; }
+.supplement :is(summary, a):focus-visible { outline: 3px solid #426692; outline-offset: 2px; }
+.supplement .supp-body { padding: 20px clamp(8px, 2vw, 22px) 24px; }
+.supplement .supp-body > p {
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.6;
+  text-align: left;
+  max-width: 76ch;
+  margin: 0 0 16px;
+}
+.supplement .supp-body > .supp-note { font-size: 15px; color: var(--sup-muted); }
+.supplement .supp-body > :last-child { margin-bottom: 0; }
+.supplement .supp-studies {
+  display: grid;
+  grid-template-columns: minmax(160px, 30%) 1fr;
+  margin: 20px 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.supp-studies :is(dt, dd) { margin: 0; padding: 14px 0; border-top: 1px solid var(--sup-line); }
+.supp-studies dt { font-weight: 650; color: #192e42; padding-right: 24px; }
+.supp-studies dd { color: var(--sup-muted); }
+.supplement .supp-nine {
+  width: 100%;
+  color: #192e42;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  border-spacing: 0;
+  border-collapse: collapse;
+  line-height: 1.4;
+  margin: 20px 0 12px;
+}
+.supp-nine caption { text-align: left; font-size: 15px; margin: 0 0 8px; color: var(--sup-muted); }
+.supp-nine :is(td, th) { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--sup-line); vertical-align: middle; }
+.supp-nine th { font-weight: 600; }
+.supp-nine th:first-child { text-align: left; overflow-wrap: anywhere; }
+.supp-nine thead th { border-block: 1px solid var(--sup-teal); color: var(--sup-teal); }
+.supp-nine :is(td, th):not(.supp-plot) > span { display: block; color: var(--sup-muted); font-size: 0.925em; font-weight: 400; }
+.supp-nine :is(td, th):not(:first-child) { white-space: nowrap; }
+.supp-nine .supp-plot { width: 34%; color: var(--sup-muted); }
+.supp-nine .supp-baseline { color: #426692; }
+.supp-nine .supp-ours { color: var(--sup-teal); font-weight: 700; background-color: #e7f4f1; }
+.supp-nine .supp-ours :is(th, td) { color: var(--sup-teal); font-weight: 700; }
+.supp-plot svg, .supp-plot .supp-axis { display: block; width: 100%; max-width: 280px; margin: 0 auto; }
+.supp-plot svg { height: auto; }
+.supp-axis { position: relative; height: 1.5em; font-size: 14px; }
+.supp-axis > span { position: absolute; top: 0; }
+.supp-axis > span:first-child { left: 0; }
+.supp-axis > span:nth-child(2) { left: 30%; transform: translateX(-50%); }
+.supp-axis > span:last-child { right: 0; }
+.supplement .supp-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #426692;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 16px;
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .supplement .supp-studies { display: block; }
+  .supp-studies dt { padding: 12px 0 4px; }
+  .supp-studies dd { padding: 0 0 12px; border-top: 0; }
+  .supp-nine .supp-plot { display: none; }
+  .supp-nine :is(th, td) { padding: 9px 4px; }
+  .supp-nine th:first-child { width: 48%; }
+}
+@media (max-width: 490px) {
+  .supplement .supp-body { padding-inline: 0; }
+  .supplement .supp-nine { font-size: 15px; }
+  .supp-nine :is(th, td) { padding-inline: 3px; }
+  .supp-nine th:first-child { width: 40%; }
+  .supp-nine :is(td, th):not(.supp-plot) > span { font-size: 14px; }
+  .supp-nine tbody th { hyphens: auto; }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 201" role="img"><title>PushObj under low light (schematic)</title><defs>
+<linearGradient id="paper" x1="0" x2=".82" y1="0" y2="1"><stop offset="0.00" stop-color="#526c81"/><stop offset="1.00" stop-color="#23384e"/></linearGradient>
+<linearGradient id="edge" x1="0" x2=".82" y1="0" y2="1"><stop offset="0.00" stop-color="#31475f"/><stop offset="1.00" stop-color="#142738"/></linearGradient>
+<linearGradient id="side" x1="0" x2=".82" y1="0" y2="1"><stop offset="0.00" stop-color="#142738"/><stop offset="1.00" stop-color="#31475f"/></linearGradient>
+<linearGradient id="obj" x1="0" x2=".82" y1="0" y2="1"><stop offset="0.00" stop-color="#708aa3"/><stop offset="0.50" stop-color="#496782"/><stop offset="1.00" stop-color="#2a4864"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1" y1="0" y2=".13"><stop offset="0.00" stop-color="#57758c"/><stop offset="0.33" stop-color="#233f5b"/><stop offset="0.67" stop-color="#4d6782"/><stop offset="1.00" stop-color="#26425c"/></linearGradient>
+<linearGradient id="target" x1="0" x2=".82" y1="0" y2="1"><stop offset="0.00" stop-color="#8ee3ba"/><stop offset="1.00" stop-color="#209975"/></linearGradient>
+<linearGradient id="rim" x1="0" x2=".82" y1="0" y2="1"><stop offset="0.00" stop-color="#83a3b9"/><stop offset="1.00" stop-color="#608295"/></linearGradient>
+<radialGradient id="ball" cx=".32" cy=".23" r=".77"><stop stop-color="#91cdff"/><stop offset=".38" stop-color="#468fdd"/><stop offset=".85" stop-color="#2057b4"/><stop offset="1" stop-color="#193f85"/></radialGradient>
+<filter id="shadow" x="-60%" y="-70%" width="220%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="haze" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="1.65"/></filter>
+<clipPath id="surface"><rect x="-83" y="-83" width="166" height="166" rx="9"/></clipPath>
+<path id="I" d="M-46-12 H46 Q49-12 49-9 V9 Q49 12 46 12 H-46 Q-49 12-49 9 V-9 Q-49-12-46-12Z"/>
+<path id="T" d="M-31-27 H31 Q34-27 34-24 V-9 Q34-6 31-6 H12 V23 Q12 26 9 26 H-9 Q-12 26-12 23 V-6 H-31 Q-34-6-34-9 V-24 Q-34-27-31-27Z"/>
+<rect id="S" x="-22" y="-22" width="44" height="44" rx="3"/></defs>
+<g transform="translate(0 19)" opacity=".21" filter="url(#shadow)"><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-81" x="-81" height="162" width="162" rx="10" fill="#263c58" /></g></g>
+<g transform="translate(0 14)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 13)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 12)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#rim)" /></g></g>
+<g transform="translate(0 11)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 10)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 9)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 8)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 7)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 6)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 5)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 4)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 3)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 2)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<g transform="translate(0 1)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#edge)" /></g></g>
+<path d="M144 164Q148 164 153 161L267 99V112L153 175Q148 178 144 178Z" fill="#10283e" opacity=".19"/>
+<g transform="translate(0 0)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><rect y="-86" x="-86" height="172" width="172" rx="10" fill="url(#paper)" stroke="url(#edge)" stroke-width="1.6"/></g></g>
+<g transform="translate(0 0)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><g clip-path="url(#surface)" stroke="#cad9ea" opacity=".13" stroke-width=".7"><path d="M-84 -80H84M-80 -84V84"/><path d="M-84 -64H84M-64 -84V84"/><path d="M-84 -48H84M-48 -84V84"/><path d="M-84 -32H84M-32 -84V84"/><path d="M-84 -16H84M-16 -84V84"/><path d="M-84 0H84M0 -84V84"/><path d="M-84 16H84M16 -84V84"/><path d="M-84 32H84M32 -84V84"/><path d="M-84 48H84M48 -84V84"/><path d="M-84 64H84M64 -84V84"/><path d="M-84 80H84M80 -84V84"/></g><rect y="-82" x="-82" height="164" width="164" rx="10" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="1"/></g></g>
+<g>
+<g transform="translate(0 -0.3)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(5 6) rotate(-83)" fill="url(#target)" stroke="#239776" stroke-width="1.5"/></g></g>
+<g filter="url(#shadow)" opacity=".48">
+<g transform="translate(0 5)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="#1a354c" /></g></g>
+</g>
+<g transform="translate(0 0)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -1)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -2)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -3)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -4)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -5)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -6)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -7)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -8)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -9)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -10)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#metal)" /></g></g>
+<g transform="translate(0 -11)" ><g transform="matrix(.748 .409 -.748 .409 144 95)"><use href="#I" transform="translate(-10 -20) rotate(-87)" fill="url(#obj)" stroke="#d7e7f3" stroke-width=".9" stroke-opacity=".72"/></g></g>
+<ellipse cx="141.01" cy="66.73" rx="12" ry="5.5" filter="url(#shadow)" fill="#0b3462" opacity=".57"/><circle cx="141.01" cy="56.730000000000004" r="10.7" fill="url(#ball)" stroke="#e8f7ff" stroke-width=".7"/></g>
+</svg>

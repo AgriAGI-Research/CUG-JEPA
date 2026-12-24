@@ -1,0 +1,16 @@
+shape,method,successes,episodes,success_rate_percent
+I,frozen,27,150,18.0
+small_tee,frozen,63,150,42.0
+square,frozen,38,150,25.333333333333332
+I,reset,63,150,42.0
+small_tee,reset,78,150,52.0
+square,reset,56,150,37.333333333333336
+I,persistent,53,150,35.333333333333336
+small_tee,persistent,76,150,50.666666666666664
+square,persistent,39,150,26.0
+I,cug,56,150,37.333333333333336
+small_tee,cug,84,150,56.0
+square,cug,53,150,35.333333333333336
+I,cotta_style_wm,36,150,24.0
+small_tee,cotta_style_wm,63,150,42.0
+square,cotta_style_wm,27,150,18.0

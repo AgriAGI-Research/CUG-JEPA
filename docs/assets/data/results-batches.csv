@@ -1,0 +1,5 @@
+batch,episodes_per_method,persistent_successes,cug_successes,cug_minus_persistent_pp,distinct_tasks,distinct_tasks_in_primary,distinct_tasks_outside_primary,row_scope
+main,450,168,193,5.555556,423,423,0,primary
+main_seed100,90,34,40,6.666667,90,90,0,subset_of_main
+supplement,90,46,37,-10.0,90,6,84,additional
+combined,540,214,230,2.962963,507,423,84,main_plus_supplement

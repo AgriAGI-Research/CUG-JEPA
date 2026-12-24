@@ -1,0 +1,166 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\citation{wang2026adajepa}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{lecun2022path,sobal2025latentdynamics,assran2025vjepa2}
+\citation{garcia1989mpc,kouvaritakis2016mpc,zhou2025dinowm}
+\citation{parthasarathy2025traintestgap}
+\citation{wang2026adajepa}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \inlinePassage  {Continual adaptation under recurring visual shifts.} \textbf  {(a)} \inlinePassage  {Model updates persist across episodes. The frames illustrate separate tasks. The hypothetical trajectories provide no evidence of control degradation or retention.} \textbf  {(b)} \inlinePassage  {CUG-JEPA weights feedback, anchors important parameters to pretrained values and conditionally restores the encoder head.}}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:continual-challenge}{{1}{2}{\inlinePassage {Continual adaptation under recurring visual shifts.} \textbf {(a)} \inlinePassage {Model updates persist across episodes. The frames illustrate separate tasks. The hypothetical trajectories provide no evidence of control degradation or retention.} \textbf {(b)} \inlinePassage {CUG-JEPA weights feedback, anchors important parameters to pretrained values and conditionally restores the encoder head.}}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{JEPA world models and adaptive latent planning.}{2}{section*.1}\protected@file@percent }
+\citation{sun2020ttt,wang2021tent}
+\citation{niu2022eata}
+\citation{wang2022cotta}
+\citation{niu2023sar,wang2025videostreams}
+\citation{foigel1979idcom}
+\citation{sutton1991dyna,thrun1990adaptiveworldmodel,hansen2022tdmpc,hansen2024tdmpc2}
+\@writefile{toc}{\contentsline {paragraph}{Continual test-time adaptation and parameter retention.}{3}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Uncertainty-guided adaptation in planning and control.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}CUG-JEPA: Continual Test-Time Adaptation of Latent World Models}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Background: JEPA World Models and Closed-Loop Adaptation}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:jepa-dynamics}{{1}{3}{Background: JEPA World Models and Closed-Loop Adaptation}{equation.3.1}{}}
+\citation{chen2021simsiam}
+\citation{rubinstein1997cem}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces CUG-JEPA adapts after each executed action chunk. \textbf  {(A)} A non-monotonic function of prediction-loss variance gives the most weight to segments near the buffer median. \textbf  {(B)} A moving average of squared gradients determines the strength of anchoring. Severe drift triggers encoder-head restoration once the cooldown has elapsed.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:cug-jepa-framework}{{2}{4}{CUG-JEPA adapts after each executed action chunk. \textbf {(A)} A non-monotonic function of prediction-loss variance gives the most weight to segments near the buffer median. \textbf {(B)} A moving average of squared gradients determines the strength of anchoring. Severe drift triggers encoder-head restoration once the cooldown has elapsed}{figure.2}{}}
+\newlabel{eq:jepa-loss}{{2}{4}{Background: JEPA World Models and Closed-Loop Adaptation}{equation.3.2}{}}
+\newlabel{eq:mpc-objective}{{3}{4}{Background: JEPA World Models and Closed-Loop Adaptation}{equation.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Continual Closed-Loop Plan-and-Adapt}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:continual-plan-adapt}{{3.2}{4}{Continual Closed-Loop Plan-and-Adapt}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Continual interaction state.}{5}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Non-monotonic uncertainty weighting.}{5}{section*.5}\protected@file@percent }
+\newlabel{eq:uncertainty-variance}{{4}{5}{Non-monotonic uncertainty weighting}{equation.3.4}{}}
+\newlabel{eq:uncertainty-weight}{{5}{5}{Non-monotonic uncertainty weighting}{equation.3.5}{}}
+\newlabel{eq:weighted-adaptation}{{6}{5}{Non-monotonic uncertainty weighting}{equation.3.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Online parameter-importance protection.}{5}{section*.6}\protected@file@percent }
+\newlabel{eq:importance}{{7}{5}{Online parameter-importance protection}{equation.3.7}{}}
+\newlabel{eq:protected-gradient}{{8}{5}{Online parameter-importance protection}{equation.3.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Drift monitoring and conditional restoration.}{5}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Tasks and Continual Visual Streams}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Methods and Adaptation Budget}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces PushObj results. \textbf  {(a)} Five-seed primary results (450 episodes per method). \textbf  {(b)} Differences from naive persistent AdaJEPA with 95\% bootstrap intervals over 15 shape--seed clusters. None of eight contrasts is significant after Holm correction. \textbf  {(c)} Success by shape, seed and batch. Six of the 90 additional start--goal state pairs also occur in the primary batch (two per shape). \textbf  {(d)} Descriptive block gains, restricted mean delay to first success and throughput at 100 MPC steps.}}{7}{figure.3}\protected@file@percent }
+\newlabel{fig:end-to-end-results}{{3}{7}{PushObj results. \textbf {(a)} Five-seed primary results (450 episodes per method). \textbf {(b)} Differences from naive persistent AdaJEPA with 95\% bootstrap intervals over 15 shape--seed clusters. None of eight contrasts is significant after Holm correction. \textbf {(c)} Success by shape, seed and batch. Six of the 90 additional start--goal state pairs also occur in the primary batch (two per shape). \textbf {(d)} Descriptive block gains, restricted mean delay to first success and throughput at 100 MPC steps}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Metrics and Statistical Analysis}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Results}{7}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Primary continual-stream performance.}{7}{section*.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Matched original-protocol comparison. Each method has 15 shape--seed streams and 450 episodes. The first four methods were rerun together; CoTTA-style WM adds 15 matched runs.}}{8}{table.1}\protected@file@percent }
+\newlabel{tab:matched-five-methods}{{1}{8}{Matched original-protocol comparison. Each method has 15 shape--seed streams and 450 episodes. The first four methods were rerun together; CoTTA-style WM adds 15 matched runs}{table.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{\inlinePassage  {Matched state-lifetime controls.}}{8}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Heterogeneity and task-set sensitivity.}{8}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Exploratory temporal diagnostics.}{8}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Value of online adaptation.}{8}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\inlinePassage  {Matched segmentation ablation.}}{8}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Does uncertainty identify update value?}{8}{section*.14}\protected@file@percent }
+\citation{maes2026leworldmodel}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Mechanism diagnostics. \textbf  {(a)} Episode-reset adaptation versus frozen models, with UG shown where measured. \textbf  {(b)} Weighting strategies and the paired calibration effect. \textbf  {(c)} Control success on return to clean observations under different restoration thresholds. \textbf  {(d)} In LeWorldModel, full fine-tuning reduces prediction error in environment B, yet both methods achieve 4\% control success there.}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:mechanism-results}{{4}{9}{Mechanism diagnostics. \textbf {(a)} Episode-reset adaptation versus frozen models, with UG shown where measured. \textbf {(b)} Weighting strategies and the paired calibration effect. \textbf {(c)} Control success on return to clean observations under different restoration thresholds. \textbf {(d)} In LeWorldModel, full fine-tuning reduces prediction error in environment B, yet both methods achieve 4\% control success there}{figure.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Parameter recovery under continual updates.}{9}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Prediction loss versus control success.}{9}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\inlinePassage  {Measured online cost.}}{9}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Scope and Limitations}{9}{subsection.5.1}\protected@file@percent }
+\bibstyle{iclr2027_conference}
+\bibdata{references}
+\bibcite{assran2025vjepa2}{{1}{2025}{{Assran et~al.}}{{Assran, Bardes, Fan, Garrido, Howes, Komeili, Muckley, Rizvi, Roberts, Sinha, Zholus, Arnaud, Gejji, Martin, Hogan, Dugas, Bojanowski, Khalidov, Labatut, Massa, Szafraniec, Krishnakumar, Li, Ma, Chandar, Meier, LeCun, Rabbat, and Ballas}}}
+\bibcite{chen2021simsiam}{{2}{2021}{{Chen \& He}}{{Chen and He}}}
+\bibcite{chi2025diffusionpolicy}{{3}{2025}{{Chi et~al.}}{{Chi, Xu, Feng, Cousineau, Du, Burchfiel, Tedrake, and Song}}}
+\bibcite{foigel1979idcom}{{4}{1979}{{Foigel \& Richalet}}{{Foigel and Richalet}}}
+\bibcite{garcia1989mpc}{{5}{1989}{{Garc{\'i}a et~al.}}{{Garc{\'i}a, Prett, and Morari}}}
+\bibcite{hansen2024tdmpc2}{{6}{2024}{{Hansen et~al.}}{{Hansen, Su, and Wang}}}
+\bibcite{hansen2022tdmpc}{{7}{2022}{{Hansen et~al.}}{{Hansen, Su, and Wang}}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\bibcite{kouvaritakis2016mpc}{{8}{2016}{{Kouvaritakis \& Cannon}}{{Kouvaritakis and Cannon}}}
+\bibcite{lecun2022path}{{9}{2022}{{LeCun}}{{}}}
+\bibcite{maes2026leworldmodel}{{10}{2026}{{Maes et~al.}}{{Maes, Le~Lidec, Scieur, LeCun, and Balestriero}}}
+\bibcite{niu2022eata}{{11}{2022}{{Niu et~al.}}{{Niu, Wu, Zhang, Chen, Zheng, Zhao, and Tan}}}
+\bibcite{niu2023sar}{{12}{2023}{{Niu et~al.}}{{Niu, Wu, Zhang, Wen, Chen, Zhao, and Tan}}}
+\bibcite{parthasarathy2025traintestgap}{{13}{2025}{{Parthasarathy et~al.}}{{Parthasarathy, Kalra, Agrawal, LeCun, Bounou, Izmailov, and Goldblum}}}
+\bibcite{rubinstein1997cem}{{14}{1997}{{Rubinstein}}{{}}}
+\bibcite{sobal2025latentdynamics}{{15}{2025}{{Sobal et~al.}}{{Sobal, Zhang, Cho, Balestriero, Rudner, and LeCun}}}
+\bibcite{sun2020ttt}{{16}{2020}{{Sun et~al.}}{{Sun, Wang, Liu, Miller, Efros, and Hardt}}}
+\bibcite{sutton1991dyna}{{17}{1991}{{Sutton}}{{}}}
+\bibcite{thrun1990adaptiveworldmodel}{{18}{1990}{{Thrun et~al.}}{{Thrun, M{\"o}ller, and Linden}}}
+\bibcite{wang2021tent}{{19}{2021}{{Wang et~al.}}{{Wang, Shelhamer, Liu, Olshausen, and Darrell}}}
+\bibcite{wang2022cotta}{{20}{2022}{{Wang et~al.}}{{Wang, Fink, Van~Gool, and Dai}}}
+\bibcite{wang2025videostreams}{{21}{2025}{{Wang et~al.}}{{Wang, Sun, Tandon, Gandelsman, Chen, Efros, and Wang}}}
+\bibcite{wang2026adajepa}{{22}{2026}{{Wang et~al.}}{{Wang, Bounou, LeCun, and Ren}}}
+\bibcite{zhou2025dinowm}{{23}{2025}{{Zhou et~al.}}{{Zhou, Pan, LeCun, and Pinto}}}
+\citation{wang2026adajepa}
+\citation{chi2025diffusionpolicy,zhou2025dinowm}
+\citation{maes2026leworldmodel}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Environments and Data}{12}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Main Continual Visual Stream on PushObj}{12}{subsection.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Rapid Within-Episode Switching on PushT}{12}{subsection.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Separate Retention Diagnostic and Uncovered Environments}{12}{subsection.A.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Experimental Details}{13}{appendix.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Derivations and Formal Update Rules}{13}{subsection.B.1}\protected@file@percent }
+\newlabel{sec:appendix-derivations}{{B.1}{13}{Derivations and Formal Update Rules}{subsection.B.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Shape of the uncertainty-weighting function.}{13}{section*.20}\protected@file@percent }
+\newlabel{eq:appendix-log-weight}{{B1}{13}{Shape of the uncertainty-weighting function}{equation.B.1}{}}
+\newlabel{eq:appendix-weight-derivative}{{B2}{13}{Shape of the uncertainty-weighting function}{equation.B.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Importance-weighted quadratic anchoring.}{13}{section*.21}\protected@file@percent }
+\newlabel{eq:appendix-protected-objective}{{B3}{13}{Importance-weighted quadratic anchoring}{equation.B.3}{}}
+\newlabel{eq:appendix-protected-gradient}{{B4}{13}{Importance-weighted quadratic anchoring}{equation.B.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Drift statistics and restoration trigger.}{13}{section*.22}\protected@file@percent }
+\newlabel{eq:appendix-loss-cv}{{B5}{13}{Drift statistics and restoration trigger}{equation.B.5}{}}
+\newlabel{eq:appendix-latent-kl}{{B6}{13}{Drift statistics and restoration trigger}{equation.B.6}{}}
+\newlabel{eq:appendix-restoration-trigger}{{B7}{13}{Drift statistics and restoration trigger}{equation.B.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B1}{\ignorespaces Fixed implementation and hyperparameters used in the primary continual experiments.}}{14}{table.appendixB.1}\protected@file@percent }
+\newlabel{tab:appendix-hparams}{{B1}{14}{Fixed implementation and hyperparameters used in the primary continual experiments}{table.appendixB.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Fixed Implementation and Hyperparameters}{14}{subsection.B.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Experimental and Ablation Matrix}{14}{subsection.B.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {C}Visualization of Planning Trajectories}{14}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {B2}{\ignorespaces Experimental and ablation matrix. Each protocol is analyzed separately.}}{15}{table.appendixB.2}\protected@file@percent }
+\newlabel{tab:appendix-matrix}{{B2}{15}{Experimental and ablation matrix. Each protocol is analyzed separately}{table.appendixB.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {C1}{\ignorespaces Four tasks at seed 100. Each panel shows six frames for the same candidate actions in the simulator and the world model, followed by the goal. Blur, SNP1 and SNP5 show successful trials. The Dark trial fails. The tasks differ across panels, so these examples cannot establish a paired comparison or an aggregate success rate.}}{15}{figure.appendixC.1}\protected@file@percent }
+\newlabel{fig:appendix-planning-rollout}{{C1}{15}{Four tasks at seed 100. Each panel shows six frames for the same candidate actions in the simulator and the world model, followed by the goal. Blur, SNP1 and SNP5 show successful trials. The Dark trial fails. The tasks differ across panels, so these examples cannot establish a paired comparison or an aggregate success rate}{figure.appendixC.1}{}}
+\citation{wang2022cotta}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Comparison with a CoTTA-Style World-Model Adapter}{16}{appendix.D}\protected@file@percent }
+\newlabel{sec:cotta-comparison}{{D}{16}{Comparison with a CoTTA-Style World-Model Adapter}{appendix.D}{}}
+\@writefile{toc}{\contentsline {paragraph}{Evaluation protocol.}{16}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{World-model transfer of CoTTA.}{16}{section*.24}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {D1}{\ignorespaces Original-protocol comparison. Each method has 15 shape--seed streams and 450 episode evaluations. The first four methods were evaluated in the matched four-method rerun; CoTTA-style WM adds 15 runs. The 37.3\% result is the \emph  {naive persistent} AdaJEPA baseline.}}{16}{table.appendixD.1}\protected@file@percent }
+\newlabel{tab:cotta-main-comparison}{{D1}{16}{Original-protocol comparison. Each method has 15 shape--seed streams and 450 episode evaluations. The first four methods were evaluated in the matched four-method rerun; CoTTA-style WM adds 15 runs. The 37.3\% result is the \emph {naive persistent} AdaJEPA baseline}{table.appendixD.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Paired results.}{16}{section*.25}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {D2}{\ignorespaces Paired differences against CoTTA-style WM over 15 matched streams. Differences and confidence intervals are in percentage points. Holm correction covers the three comparisons in this table.}}{17}{table.appendixD.2}\protected@file@percent }
+\newlabel{tab:cotta-paired-comparison}{{D2}{17}{Paired differences against CoTTA-style WM over 15 matched streams. Differences and confidence intervals are in percentage points. Holm correction covers the three comparisons in this table}{table.appendixD.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Access assumptions and interpretation.}{17}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {E}Additional Matched Controls, Implementation Ablations, and Computational Cost}{18}{appendix.E}\protected@file@percent }
+\newlabel{sec:additional-matched-controls}{{E}{18}{Additional Matched Controls, Implementation Ablations, and Computational Cost}{appendix.E}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.1}State-Lifetime Controls in the Original SR@30 Protocol}{18}{subsection.E.1}\protected@file@percent }
+\newlabel{sec:matched-state-controls}{{E.1}{18}{State-Lifetime Controls in the Original SR@30 Protocol}{subsection.E.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {E1}{\ignorespaces State semantics of the four original-protocol controls. All methods clear the recent-5 buffer at episode boundaries.}}{18}{table.appendixE.1}\protected@file@percent }
+\newlabel{tab:state-lifetime-controls}{{E1}{18}{State semantics of the four original-protocol controls. All methods clear the recent-5 buffer at episode boundaries}{table.appendixE.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {E2}{\ignorespaces Four prespecified SR@30 contrasts over 15 paired shape--seed streams. Effects and unadjusted 95\% bootstrap intervals are in percentage points; $p$ is the exact two-sided sign-flip value, followed by Holm correction over these four contrasts.}}{18}{table.appendixE.2}\protected@file@percent }
+\newlabel{tab:matched-state-inference}{{E2}{18}{Four prespecified SR@30 contrasts over 15 paired shape--seed streams. Effects and unadjusted 95\% bootstrap intervals are in percentage points; $p$ is the exact two-sided sign-flip value, followed by Holm correction over these four contrasts}{table.appendixE.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.2}Segment Handling and Matched Mechanism Ablations}{19}{subsection.E.2}\protected@file@percent }
+\newlabel{sec:segment-ablation}{{E.2}{19}{Segment Handling and Matched Mechanism Ablations}{subsection.E.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {E3}{\ignorespaces Matched SR@20 mechanism subset. Every row covers the same I/square shapes, seeds 100/200, four streams, and 96 episodes. These counts must not be compared directly with a three-shape mean.}}{19}{table.appendixE.3}\protected@file@percent }
+\newlabel{tab:segment-mechanism-subset}{{E3}{19}{Matched SR@20 mechanism subset. Every row covers the same I/square shapes, seeds 100/200, four streams, and 96 episodes. These counts must not be compared directly with a three-shape mean}{table.appendixE.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {E4}{\ignorespaces Relevant prespecified SR@20 contrasts. Effects and unadjusted 95\% intervals are in percentage points. Holm values use the original 11-contrast supplementary family, not a newly selected subset.}}{20}{table.appendixE.4}\protected@file@percent }
+\newlabel{tab:segment-mechanism-inference}{{E4}{20}{Relevant prespecified SR@20 contrasts. Effects and unadjusted 95\% intervals are in percentage points. Holm values use the original 11-contrast supplementary family, not a newly selected subset}{table.appendixE.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.3}Measured Online Computational Cost}{20}{subsection.E.3}\protected@file@percent }
+\newlabel{sec:online-cost}{{E.3}{20}{Measured Online Computational Cost}{subsection.E.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {E5}{\ignorespaces Online-step costs under SR@30. Times are seconds, shown as median / P95. Memory is peak allocated MiB, not total GPU capacity or reserved memory.}}{20}{table.appendixE.5}\protected@file@percent }
+\newlabel{tab:online-cost}{{E5}{20}{Online-step costs under SR@30. Times are seconds, shown as median / P95. Memory is peak allocated MiB, not total GPU capacity or reserved memory}{table.appendixE.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.4}Original Exploratory Temporal Diagnostics}{21}{subsection.E.4}\protected@file@percent }
+\newlabel{sec:original-temporal-diagnostics}{{E.4}{21}{Original Exploratory Temporal Diagnostics}{subsection.E.4}{}}
+\gdef \@abspage@last{21}

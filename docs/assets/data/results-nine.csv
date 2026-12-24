@@ -1,0 +1,10 @@
+method,successes,episodes,sr30_percent,minus_naive_persistent_adajepa_pp,bootstrap_95ci_low_pp,bootstrap_95ci_high_pp,paired_shape_seed_streams,raw_sign_flip_p,holm_p_eight_contrasts
+Persistent AdaJEPA,168,450,37.3,,,,15,,
+UG,175,450,38.9,1.6,-2.2,5.6,15,,
+UG + KP,181,450,40.2,2.9,-2.7,8.4,15,,
+CUG-JEPA,193,450,42.9,5.6,0.9,10.0,15,0.0479,0.3350
+Latent predictive entropy,178,450,39.6,2.2,-2.9,6.7,15,,
+Monte Carlo dropout,167,450,37.1,-0.2,-3.8,3.6,15,,
+Augmentation consistency,189,450,42.0,4.7,-0.9,10.0,15,,
+Mahalanobis distance,189,450,42.0,4.7,0.9,8.2,15,,
+Heteroscedastic prediction,183,450,40.7,3.3,-0.7,7.1,15,,

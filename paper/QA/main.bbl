@@ -1,0 +1,185 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Assran et~al.(2025)Assran, Bardes, Fan, Garrido, Howes, Komeili,
+  Muckley, Rizvi, Roberts, Sinha, Zholus, Arnaud, Gejji, Martin, Hogan, Dugas,
+  Bojanowski, Khalidov, Labatut, Massa, Szafraniec, Krishnakumar, Li, Ma,
+  Chandar, Meier, LeCun, Rabbat, and Ballas]{assran2025vjepa2}
+Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Mojtaba
+  Komeili, Matthew~J. Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha,
+  Artem Zholus, Sergio Arnaud, Abha Gejji, Ada Martin, Francois~Robert Hogan,
+  Daniel Dugas, Piotr Bojanowski, Vasil Khalidov, Patrick Labatut, Francisco
+  Massa, Marc Szafraniec, Kapil Krishnakumar, Yong Li, Xiaodong Ma, Sarath
+  Chandar, Franziska Meier, Yann LeCun, Michael Rabbat, and Nicolas Ballas.
+\newblock {V-JEPA 2}: Self-supervised video models enable understanding,
+  prediction and planning.
+\newblock \emph{arXiv preprint arXiv:2506.09985}, 2025.
+\newblock \doi{10.48550/arXiv.2506.09985}.
+
+\bibitem[Chen \& He(2021)Chen and He]{chen2021simsiam}
+Xinlei Chen and Kaiming He.
+\newblock Exploring simple siamese representation learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pp.\  15750--15758, 2021.
+
+\bibitem[Chi et~al.(2025)Chi, Xu, Feng, Cousineau, Du, Burchfiel, Tedrake, and
+  Song]{chi2025diffusionpolicy}
+Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin
+  Burchfiel, Russ Tedrake, and Shuran Song.
+\newblock Diffusion policy: Visuomotor policy learning via action diffusion.
+\newblock \emph{The International Journal of Robotics Research}, 44\penalty0
+  (10--11):\penalty0 1684--1704, 2025.
+\newblock \doi{10.1177/02783649241273668}.
+
+\bibitem[Foigel \& Richalet(1979)Foigel and Richalet]{foigel1979idcom}
+J.~K. Foigel and Jacques Richalet.
+\newblock Self-adapting {IDCOM}.
+\newblock \emph{IFAC Proceedings Volumes}, 12\penalty0 (8):\penalty0
+  1095--1102, 1979.
+\newblock \doi{10.1016/S1474-6670(17)65531-9}.
+
+\bibitem[Garc{\'i}a et~al.(1989)Garc{\'i}a, Prett, and Morari]{garcia1989mpc}
+Carlos~E. Garc{\'i}a, David~M. Prett, and Manfred Morari.
+\newblock Model predictive control: Theory and practice---a survey.
+\newblock \emph{Automatica}, 25\penalty0 (3):\penalty0 335--348, 1989.
+\newblock \doi{10.1016/0005-1098(89)90002-2}.
+
+\bibitem[Hansen et~al.(2024)Hansen, Su, and Wang]{hansen2024tdmpc2}
+Nicklas Hansen, Hao Su, and Xiaolong Wang.
+\newblock {TD-MPC2}: Scalable, robust world models for continuous control.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}, 2024.
+
+\bibitem[Hansen et~al.(2022)Hansen, Su, and Wang]{hansen2022tdmpc}
+Nicklas~A. Hansen, Hao Su, and Xiaolong Wang.
+\newblock Temporal difference learning for model predictive control.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  8387--8406. PMLR, 2022.
+
+\bibitem[Kouvaritakis \& Cannon(2016)Kouvaritakis and
+  Cannon]{kouvaritakis2016mpc}
+Basil Kouvaritakis and Mark Cannon.
+\newblock \emph{Model Predictive Control: Classical, Robust and Stochastic}.
+\newblock Springer, 2016.
+\newblock \doi{10.1007/978-3-319-24853-0}.
+
+\bibitem[LeCun(2022)]{lecun2022path}
+Yann LeCun.
+\newblock A path towards autonomous machine intelligence.
+\newblock Technical report, OpenReview, 2022.
+\newblock Version 0.9.2.
+
+\bibitem[Maes et~al.(2026)Maes, Le~Lidec, Scieur, LeCun, and
+  Balestriero]{maes2026leworldmodel}
+Lucas Maes, Quentin Le~Lidec, Damien Scieur, Yann LeCun, and Randall
+  Balestriero.
+\newblock {LeWorldModel}: Stable end-to-end joint-embedding predictive
+  architecture from pixels.
+\newblock \emph{arXiv preprint arXiv:2603.19312}, 2026.
+\newblock \doi{10.48550/arXiv.2603.19312}.
+
+\bibitem[Niu et~al.(2022)Niu, Wu, Zhang, Chen, Zheng, Zhao, and
+  Tan]{niu2022eata}
+Shuaicheng Niu, Jiaxiang Wu, Yifan Zhang, Yaofo Chen, Shijian Zheng, Peilin
+  Zhao, and Mingkui Tan.
+\newblock Efficient test-time model adaptation without forgetting.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  16888--16905. PMLR, 2022.
+
+\bibitem[Niu et~al.(2023)Niu, Wu, Zhang, Wen, Chen, Zhao, and Tan]{niu2023sar}
+Shuaicheng Niu, Jiaxiang Wu, Yifan Zhang, Zhiquan Wen, Yaofo Chen, Peilin Zhao,
+  and Mingkui Tan.
+\newblock Towards stable test-time adaptation in dynamic wild world.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations}, 2023.
+
+\bibitem[Parthasarathy et~al.(2025)Parthasarathy, Kalra, Agrawal, LeCun,
+  Bounou, Izmailov, and Goldblum]{parthasarathy2025traintestgap}
+Arjun Parthasarathy, Nimit Kalra, Rohun Agrawal, Yann LeCun, Oumayma Bounou,
+  Pavel Izmailov, and Micah Goldblum.
+\newblock Closing the train-test gap in world models for gradient-based
+  planning.
+\newblock \emph{arXiv preprint arXiv:2512.09929}, 2025.
+\newblock \doi{10.48550/arXiv.2512.09929}.
+
+\bibitem[Rubinstein(1997)]{rubinstein1997cem}
+Reuven~Y. Rubinstein.
+\newblock Optimization of computer simulation models with rare events.
+\newblock \emph{European Journal of Operational Research}, 99\penalty0
+  (1):\penalty0 89--112, 1997.
+\newblock \doi{10.1016/S0377-2217(96)00385-2}.
+
+\bibitem[Sobal et~al.(2025)Sobal, Zhang, Cho, Balestriero, Rudner, and
+  LeCun]{sobal2025latentdynamics}
+Uladzislau Sobal, Wancong Zhang, Kyunghyun Cho, Randall Balestriero, Tim G.~J.
+  Rudner, and Yann LeCun.
+\newblock Learning from reward-free offline data: A case for planning with
+  latent dynamics models.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+\newblock \doi{10.52202/085713-1465}.
+
+\bibitem[Sun et~al.(2020)Sun, Wang, Liu, Miller, Efros, and Hardt]{sun2020ttt}
+Yu~Sun, Xiaolong Wang, Zhuang Liu, John Miller, Alexei~A. Efros, and Moritz
+  Hardt.
+\newblock Test-time training with self-supervision for generalization under
+  distribution shifts.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pp.\  9229--9248. PMLR, 2020.
+
+\bibitem[Sutton(1991)]{sutton1991dyna}
+Richard~S. Sutton.
+\newblock Dyna, an integrated architecture for learning, planning, and
+  reacting.
+\newblock \emph{ACM SIGART Bulletin}, 2\penalty0 (4):\penalty0 160--163, 1991.
+\newblock \doi{10.1145/122344.122377}.
+
+\bibitem[Thrun et~al.(1990)Thrun, M{\"o}ller, and
+  Linden]{thrun1990adaptiveworldmodel}
+Sebastian Thrun, Knut M{\"o}ller, and Alexander Linden.
+\newblock Planning with an adaptive world model.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~3, 1990.
+
+\bibitem[Wang et~al.(2021)Wang, Shelhamer, Liu, Olshausen, and
+  Darrell]{wang2021tent}
+Dequan Wang, Evan Shelhamer, Shaoteng Liu, Bruno Olshausen, and Trevor Darrell.
+\newblock {Tent}: Fully test-time adaptation by entropy minimization.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Wang et~al.(2022)Wang, Fink, Van~Gool, and Dai]{wang2022cotta}
+Qin Wang, Olga Fink, Luc Van~Gool, and Dengxin Dai.
+\newblock Continual test-time domain adaptation.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pp.\  7201--7211, 2022.
+
+\bibitem[Wang et~al.(2025)Wang, Sun, Tandon, Gandelsman, Chen, Efros, and
+  Wang]{wang2025videostreams}
+Renhao Wang, Yu~Sun, Arnuv Tandon, Yossi Gandelsman, Xinlei Chen, Alexei~A.
+  Efros, and Xiaolong Wang.
+\newblock Test-time training on video streams.
+\newblock \emph{Journal of Machine Learning Research}, 26\penalty0
+  (9):\penalty0 1--29, 2025.
+
+\bibitem[Wang et~al.(2026)Wang, Bounou, LeCun, and Ren]{wang2026adajepa}
+Ying Wang, Oumayma Bounou, Yann LeCun, and Mengye Ren.
+\newblock {AdaJEPA}: An adaptive latent world model.
+\newblock \emph{arXiv preprint arXiv:2606.32026}, 2026.
+\newblock \doi{10.48550/arXiv.2606.32026}.
+
+\bibitem[Zhou et~al.(2025)Zhou, Pan, LeCun, and Pinto]{zhou2025dinowm}
+Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto.
+\newblock {DINO-WM}: World models on pre-trained visual features enable
+  zero-shot planning.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pp.\  79115--79135. PMLR, 2025.
+
+\end{thebibliography}

@@ -1,0 +1,9 @@
+{
+  "comparison": "cug-ada",
+  "mean_difference": "0.029629629629629624",
+  "bootstrap_low": "-0.02037037037037037",
+  "bootstrap_high": "0.07777777777777777",
+  "exact_signflip_p": "0.29443359375",
+  "clusters": "18",
+  "holm_p": "0.88330078125"
+}

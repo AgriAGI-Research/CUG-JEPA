@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Preserve every byte of the checked static site, paper, and upstream notices.
+docs/** -text
+paper/source/** -text
+software/licenses/** -text
+*.png binary
+*.jpg binary
+*.zip binary
+*.mp4 binary
+*.pdf binary

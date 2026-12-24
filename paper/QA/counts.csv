@@ -1,0 +1,9 @@
+method,batch,successes,episodes
+ada,main,168,450
+cug,main,193,450
+ug,main,175,450
+ug_kp,main,181,450
+ada,supplement,46,90
+cug,supplement,37,90
+ug,supplement,35,90
+ug_kp,supplement,37,90

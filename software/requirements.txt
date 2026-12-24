@@ -1,0 +1,31 @@
+# CPython 3.10. Install the matching torch / torchvision build first.
+# See ENVIRONMENT.md for the observed CUDA build and required external assets.
+torch==2.11.0
+torchvision==0.26.0
+numpy==1.26.4
+einops==0.4.1
+hydra-core==1.2.0
+omegaconf==2.3.0
+PyYAML==6.0.3
+
+# PushObj dynamics, observations and corruptions
+gym==0.23.1
+pygame==2.5.2
+pymunk==6.8.0
+Shapely==2.0.3
+opencv-python==4.6.0.66
+scikit-image==0.19.3
+scipy==1.13.1
+matplotlib==3.5.3
+Pillow==12.3.0
+imageio==2.37.4
+decord==0.6.0
+
+# Imported by the planning and environment modules, including disabled features
+cloudpickle==2.1.0
+psutil==7.2.2
+submitit==1.5.1
+tqdm==4.70.0
+wandb==0.13.1
+protobuf==3.20.3
+setuptools==78.1.0

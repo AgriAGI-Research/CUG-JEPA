@@ -1,0 +1,7 @@
+shape,primary_seed,primary_episode_1based,additional_seed,additional_episode_1based,source_index_0based,task_sha256
+I,500,5,100,10,592,af3479e03f104e28bce7aee8b893865cd9eb850a42dcf8b603ec862feb6b68bf
+I,400,16,100,15,432,b2254807593d510507dec30f2c748ae6050c51b5a58b7b3d19c59f6e7a06c308
+small_tee,500,10,100,2,714,6d05bb01f2dc9a24ac319da2255afe315663c70943a4a3ff96d50c42aa7fbfd3
+small_tee,500,23,100,25,338,f8d81d69dea21e9f2c2e20c98782c6e5cbaaf658658d50bfb9da779ed904ab68
+square,500,11,100,11,384,de6eee5a9e5d2ef57440af6207aea6fc8691acdbb6b5a4dabb0fe5a0b07db1a6
+square,300,12,100,30,585,df2343dbb3dcbee8a49ae4aa2c633c76b39f13d57c40ac2fea54b5254c470817

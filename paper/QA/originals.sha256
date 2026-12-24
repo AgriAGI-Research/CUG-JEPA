@@ -1,0 +1,46 @@
+26ec98e25280ce770921e53b75225e60d9d770bf80fbc42d265372002bcf7a6f  docs/2026-12-22 fix/Figures/07_r2/build.py
+2de2f0fc239d94816b0ac07f46c01cf043f72be3f815a3550dc1f83eb16adcc8  docs/2026-12-22 fix/Figures/07_r2/CUG-JEPA_r2_redrawn_clean.pdf
+77bdfa377fca3d6e4a97224d0813bad92cef34f786a1bbb7f5223446e14fc4cf  docs/2026-12-22 fix/Figures/07_r2/CUG-JEPA_r2_redrawn_Overleaf.zip
+6503cd2fc8e3246b95038309b1086759f6d4234961b0506fa556428c3307b17b  docs/2026-12-22 fix/Figures/07_r2/CUG-JEPA_r2_redrawn_review.pdf
+a2c2c838176f0480789ff942980eb8ec64a7c5f0b741798e99fa971fd2181e07  docs/2026-12-22 fix/Figures/07_r2/overleaf/appendix_matched_controls.tex
+a143d3bd9f8fce5b2e1361b69ad50b107ef16c122e585c3e56725e123023d953  docs/2026-12-22 fix/Figures/07_r2/overleaf/appendix_q8_cotta.tex
+b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea  docs/2026-12-22 fix/Figures/07_r2/overleaf/fancyhdr.sty
+9fc2ebcb236fc135ff1483eaf93dcda9d632158482f43f19a594ec19e0e1b548  docs/2026-12-22 fix/Figures/07_r2/overleaf/figures/Fig_1.pdf
+f40c742b0b3d235f6f8fc409f710d6ced395bd1c32688c21aaff4af71fa0ac02  docs/2026-12-22 fix/Figures/07_r2/overleaf/figures/Fig_2.pdf
+d913f7a874b4cc578a32600728461644752c1cd2072f6740d494a03852ff399a  docs/2026-12-22 fix/Figures/07_r2/overleaf/figures/Fig_3.pdf
+3804543ad7468785992506268997d959240b7ea81354491d71dea3d96968eac6  docs/2026-12-22 fix/Figures/07_r2/overleaf/figures/Fig_4.pdf
+7cc942275da38ae2663cc3dce4b5963899c202cf2bbb4cda67fb7a66d4346681  docs/2026-12-22 fix/Figures/07_r2/overleaf/figures/Fig_C1.pdf
+2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5  docs/2026-12-22 fix/Figures/07_r2/overleaf/iclr2027_conference.bst
+797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6  docs/2026-12-22 fix/Figures/07_r2/overleaf/iclr2027_conference.sty
+5fb61e9b667a6f502aeb76fdf3ed4baf00da784977d67ac66e31c3d4b997a5e8  docs/2026-12-22 fix/Figures/07_r2/overleaf/main.tex
+6055d185cb4825290f239181f2480d788756fdf422923f0511ad8e0ec152314c  docs/2026-12-22 fix/Figures/07_r2/overleaf/main_clean.tex
+02e5117fb7f27733006a814cb83b085842adade51ec21af3315f19194a2d6c13  docs/2026-12-22 fix/Figures/07_r2/overleaf/main_matched_table.tex
+90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9  docs/2026-12-22 fix/Figures/07_r2/overleaf/math_commands.tex
+88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d  docs/2026-12-22 fix/Figures/07_r2/overleaf/natbib.sty
+43f3d6a0d33279add9c975aa416f2e9e16534db57a2fd4c98c01c60a063ed320  docs/2026-12-22 fix/Figures/07_r2/overleaf/original_temporal_diagnostics.tex
+48b6cf4fd6176129a01dcd5ae2ddfd608f1599e308e2d5a5d87f8b09b24cfdcb  docs/2026-12-22 fix/Figures/07_r2/overleaf/q1_review_highlight.tex
+e2a584d3b6e80623b5881e789f67caeae4337acab7430f6b7429fa8a2344f9bd  docs/2026-12-22 fix/Figures/07_r2/overleaf/README.md
+ad4e0cf94761bf0e05a88871f9b49aa715cad918c8d0249e32fc0d5262858450  docs/2026-12-22 fix/Figures/07_r2/overleaf/rebuttal_review_highlight.tex
+18d305262e7f0f85496a6090d6673423fd4c6942d9abd6bf079f17ab64eaf6a0  docs/2026-12-22 fix/Figures/07_r2/overleaf/references.bib
+4143c5d03f5b281c81aed7856416100a60e40bc871717452c68c2a49836b0185  docs/2026-12-22 fix/Figures/07_r2/README.md
+45ea0ae6d7144cd5342c2137c00e387f3bd041641356c9b5cfc73d6441a6986e  docs/2026-12-22 fix/Figures/07_r2/render.py
+0becdf896cbfdc2e35991b3198739a10a15430a8acd8e62c7fe67b1b10703666  docs/2026-12-22 fix/Figures/07_r2/verify.py
+2de2f0fc239d94816b0ac07f46c01cf043f72be3f815a3550dc1f83eb16adcc8  github-release/CUG-JEPA/paper/CUG-JEPA.pdf
+d1510fde618710ee8842cc9b2b5a217d7579ff3082fa49e3e72a5dfdba810ad8  github-release/CUG-JEPA/paper/README.md
+f7096a19e74fdaac5ef18adb4f36ba4cfcb92243d1e9868f3f573192ff5f4ddd  github-release/CUG-JEPA/paper/source/appendix_cotta.tex
+71a99ff2a68b4fb7cae161b081966fc31c31c412706dd173cb7fb5543897a622  github-release/CUG-JEPA/paper/source/appendix_matched_controls.tex
+b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea  github-release/CUG-JEPA/paper/source/fancyhdr.sty
+9fc2ebcb236fc135ff1483eaf93dcda9d632158482f43f19a594ec19e0e1b548  github-release/CUG-JEPA/paper/source/figures/Fig_1.pdf
+f40c742b0b3d235f6f8fc409f710d6ced395bd1c32688c21aaff4af71fa0ac02  github-release/CUG-JEPA/paper/source/figures/Fig_2.pdf
+d913f7a874b4cc578a32600728461644752c1cd2072f6740d494a03852ff399a  github-release/CUG-JEPA/paper/source/figures/Fig_3.pdf
+3804543ad7468785992506268997d959240b7ea81354491d71dea3d96968eac6  github-release/CUG-JEPA/paper/source/figures/Fig_4.pdf
+7cc942275da38ae2663cc3dce4b5963899c202cf2bbb4cda67fb7a66d4346681  github-release/CUG-JEPA/paper/source/figures/Fig_C1.pdf
+2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5  github-release/CUG-JEPA/paper/source/iclr2027_conference.bst
+797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6  github-release/CUG-JEPA/paper/source/iclr2027_conference.sty
+5b2b1fe9917effd33615acb96fed6ea07787562d15b974b8a84cbeb9500407e1  github-release/CUG-JEPA/paper/source/main.tex
+419d09ff8f35a9b2b78f025fb5effb7150e03ae9e230de2dbf27f5371006880f  github-release/CUG-JEPA/paper/source/main_matched_table.tex
+90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9  github-release/CUG-JEPA/paper/source/math_commands.tex
+6120e8b4574221bb22243ee6a720204841ecccfb0210bed82833e1db12e8734c  github-release/CUG-JEPA/paper/source/natbib.dtx
+d9b0f6ed58f5c260d2df9435b97da23ca326e3596db8ef0681bbff7a14343603  github-release/CUG-JEPA/paper/source/natbib.sty
+ca3f11a9f4732595009fa2175e6bee1ba5e298f46383377cff1840a32f1b7e60  github-release/CUG-JEPA/paper/source/original_temporal_diagnostics.tex
+18d305262e7f0f85496a6090d6673423fd4c6942d9abd6bf079f17ab64eaf6a0  github-release/CUG-JEPA/paper/source/references.bib
