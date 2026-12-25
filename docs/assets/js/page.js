@@ -161,17 +161,20 @@
     if (video.ended) video.currentTime = 0;
     video.play().catch(() => {});
   });
-  // H.264 holds the six source frames for 24, 18, 18, 18, 18 and 24 samples.
+  // The film plays every source frame of each 12 fps rollout without holds.
   const movieCases = all('.lead-fig .conditions button');
+  const movieCounts = movieCases.map(b => +b.dataset.count);
+  const movieStarts = movieCounts.map((_, i) => movieCounts.slice(0, i).reduce((a, b) => a + b, 0));
+  const movieFrames = movieCounts.reduce((a, b) => a + b, 0);
   let previousLabel;
   function timeLabel(t) {
-    const index = Math.min(3, Math.floor(t/5));
-    const choice = movieCases[index];
-    const pos = [1,1.75,2.5,3.25,4].filter(start=>t-5*index >= start).length;
-    if (previousLabel === index*6+pos) return;
-    previousLabel = index*6+pos;
-    const frames = choice.dataset.frames.split(',');
-    $('#film-readout').textContent = choice.getAttribute('aria-label') + ' · Frame ' + frames[pos];
+    const index = Math.min(movieFrames - 1, Math.floor(t * 12 + 1e-4));
+    if (previousLabel === index) return;
+    previousLabel = index;
+    let c = 0;
+    while (c < movieCases.length - 1 && index >= movieStarts[c] + movieCounts[c]) c++;
+    const local = index - movieStarts[c];
+    $('#film-readout').textContent = movieCases[c].getAttribute('aria-label') + ' · Frame ' + local;
   }
   function onFrame(_, frame) {
     timeLabel(frame.mediaTime);
@@ -185,7 +188,7 @@
   if ('VTTCue' in window) {
     const captions = video.addTextTrack('captions','English','en');
     for (const [i, text] of ['I shape · Blur · Episode success','Small tee · Light salt-and-pepper noise · Episode success','Square · Heavy salt-and-pepper noise · Episode success','I shape · Low light · Episode failure'].entries()){
-      const cue = new VTTCue(i*5, i*5+5, text);
+      const cue = new VTTCue(movieStarts[i]/12, (movieStarts[i]+movieCounts[i])/12, text);
       cue.line = 0;
       captions.addCue(cue);
     }
