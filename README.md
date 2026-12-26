@@ -7,7 +7,7 @@ Zhejiang University
 
 ![PushObj under changing visual conditions](docs/assets/figures/cover.png)
 
-[Manuscript (PDF)](paper/CUG-JEPA.pdf) · [Manuscript notes](paper/README.md) · [Project page](https://3450530868.github.io/CUG-JEPA/) · [Project page source](docs/index.html) · [Evaluation guide](software/README.md) · [Paired statistics](software/results/README.md)
+[Manuscript (PDF)](paper/CUG-JEPA.pdf) · [Manuscript notes](paper/README.md) · [Project page](https://agriagi-research.github.io/CUG-JEPA/) · [Project page source](docs/index.html) · [Evaluation guide](software/README.md) · [Paired statistics](software/results/README.md)
 
 A world model can learn from its own prediction errors during planning. What happens when the camera conditions change again? CUG-JEPA keeps adaptation across episodes, weights replay segments by prediction uncertainty and regularizes updates with an online Fisher estimate. A drift detector can restore the encoder head under severe shifts.
 
