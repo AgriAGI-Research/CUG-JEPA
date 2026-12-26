@@ -1,103 +1,101 @@
-\documentclass{article}
-\usepackage{iclr2027_conference,times}
-\usepackage{iftex}
-\ifXeTeX
-  \usepackage{fontspec}
-  \setmainfont{texgyretermes-regular.otf}[
-    BoldFont=texgyretermes-bold.otf,
-    ItalicFont=texgyretermes-italic.otf,
-    BoldItalicFont=texgyretermes-bolditalic.otf
-  ]
-  \setsansfont{texgyreheros-regular.otf}[
-    BoldFont=texgyreheros-bold.otf,
-    ItalicFont=texgyreheros-italic.otf,
-    BoldItalicFont=texgyreheros-bolditalic.otf
-  ]
-  \setmonofont{texgyrecursor-regular.otf}[
-    BoldFont=texgyrecursor-bold.otf,
-    ItalicFont=texgyrecursor-italic.otf,
-    BoldItalicFont=texgyrecursor-bolditalic.otf
-  ]
-\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\IfFileExists{times.ttf}{
+\setmainfont{times.ttf}[BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}}
 \input{math_commands.tex}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{hyperref}
-\usepackage{url}
-\hypersetup{hidelinks,pdfauthor={Siyu He, Zonghui Wang, Jinming Pan, Yefeng Yang}}
-
-% Preserve line breaks and passage widths in the distributed manuscript.
-\usepackage{xcolor}
-\usepackage{soul}
-\sethlcolor{white}
-\DeclareRobustCommand{\inlinePassage}[1]{\begingroup\hl{#1}\endgroup}
-\newsavebox{\passageBox}
-\newenvironment{insetPassage}{%
-  \par\smallskip\noindent\begin{lrbox}{\passageBox}%
-  \begin{minipage}[t]{\dimexpr\linewidth-2\fboxsep\relax}%
-}{%
-  \end{minipage}\end{lrbox}%
-  \colorbox{white}{\usebox{\passageBox}}\par\smallskip}
-
-\title{CUG-JEPA: Continual Test-Time Adaptation of\\Latent World Models under Visual Condition Shifts}
-
-\author{Siyu He, Zonghui Wang, Jinming Pan \& Yefeng Yang\\
-Zhejiang University\\
-\href{mailto:3230100608@zju.edu.cn}{\texttt{3230100608@zju.edu.cn}}}
-
-% Public preprint with author names and no review line numbers.
-\iclrfinalcopy
-
+\usepackage{graphicx,booktabs,tabularx,xcolor,setspace,lineno}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyu He, Zonghui Wang, Jinming Pan, Yefeng Yang},pdftitle={CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts}}
+\newcommand{\inlinePassage}[1]{#1}
+\newenvironment{insetPassage}{\par}{\par}
+\newcommand{\pending}[1]{\textcolor[HTML]{92400E}{[ #1 ]}}
+\newcommand{\citep}[1]{\cite{#1}}
+\newcommand{\citet}[1]{Parthasarathy et al.~\cite{#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt}{5pt}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-12pt}{4pt}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{0pt}{-10pt}{3pt}{\normalfont\normalsize\itshape\raggedright}}
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\@makecaption}[2]{\par\smallskip{\small\raggedright\textbf{#1.} #2\par}\smallskip}
+\makeatother
+\renewcommand{\refname}{REFERENCES}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlength{\linenumbersep}{10pt}
+\renewcommand{\linenumberfont}{\normalfont\scriptsize\color{gray}}
+\setcounter{secnumdepth}{3}
+\raggedbottom
+\setlength{\parskip}{6pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\interlinepenalty=10000
+\makeatletter
+\newenvironment{inlinefigure}{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}\def\@captype{figure}\centering}{\end{minipage}\par\addvspace{9pt}}
+\makeatother
 \begin{document}
+\onehalfspacing\raggedright\linenumbers
+\textbf{Research Article}
 
-\maketitle
-\lhead{Preprint}
+{\fontsize{17}{20}\selectfont\bfseries CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts\par}
 
-\begin{abstract}
+\textbf{Siyu He, Zonghui Wang, Jinming Pan, Yefeng Yang\textsuperscript{*}}
+
+Zhejiang University, Hangzhou, China
+
+\textbf{\textsuperscript{*}Correspondence to:} Yefeng Yang, Zhejiang University, Hangzhou, China.\\
+E-mail: \href{mailto:yefeng.yang@zju.edu.cn}{yefeng.yang@zju.edu.cn}
+
+\textbf{Author e-mail:} Siyu He, \href{mailto:3230100608@zju.edu.cn}{3230100608@zju.edu.cn}
+
+\section*{Abstract}
 Latent world models can exploit interactive feedback to improve planning, yet single-episode adaptation does not amount to reliable learning under continual deployment: resetting the model after each episode discards previously acquired corrections, whereas unconstrained continual updates may accumulate negative transfer and catastrophic forgetting. To address this challenge, we propose CUG-JEPA, a continual test-time adaptation framework for sequential shifts in visual conditions. Within the closed loop of model predictive control, CUG-JEPA jointly combines non-monotonic uncertainty weighting, online parameter-importance protection, and conditional local restoration, preserving model state across episodes while balancing adaptation to the current environment against long-term knowledge retention. At deployment time, the model uses real transitions naturally observed after action execution as self-supervision, without requiring additional expert demonstrations. On the primary PushObj stream with three unseen shapes and five seeds, CUG-JEPA performs one gradient update per feedback step and achieves 42.9\% success versus 37.3\% for naive persistent AdaJEPA, a gain of 5.6 percentage points. The ranking reverses on an additional batch (41.1\% versus 51.1\%). Six of its 90 start--goal state pairs also occur in the primary batch. The observed advantage thus varies across task batches. Code is available at \url{https://github.com/3450530868/CUG-JEPA}.
-\end{abstract}
 
-\section{Introduction}
+\textbf{Keywords:} Latent world models, continual test-time adaptation, model predictive control, visual distribution shift, uncertainty weighting
+
+\section{INTRODUCTION}
 
 The long-term objective of latent world models is to capture environmental dynamics in compact internal representations, thereby supporting prediction and planning from high-dimensional observations. Joint-embedding predictive architectures (JEPAs) learn state representations and latent dynamics from reward-free offline trajectories and, when combined with model predictive control (MPC), achieve goal-conditioned control through receding-horizon prediction, action execution, and replanning. Recently, AdaJEPA extended this paradigm to adaptation at deployment time \citep{wang2026adajepa}: it uses real state transitions observed after action execution for self-supervised correction and immediately applies the updated model to the next planning step. Environmental interaction thus becomes not only the process of task execution but also a source of feedback through which the world model learns while acting.
 
 \inlinePassage{Adaptation within an episode and retention of updates across episodes address different deployment decisions. Episode-reset AdaJEPA discards acquired parameter corrections when a new episode begins. Retaining these updates instead makes the model depend on its interaction history. This may preserve useful corrections while also changing representations used for prediction and goal-directed planning. Because model updates affect actions and subsequent feedback, their effects on online task success and source-domain control retention must be evaluated separately. We study this trade-off under recurring visual-condition shifts. CUG-JEPA combines uncertainty-based feedback weighting, source-anchored parameter protection, and conditional encoder restoration as mechanisms for regulating persistent updates. Our evaluation examines the benefits and limitations of this combination, with control performance assessed directly rather than inferred from prediction error or parameter displacement.} \inlinePassage{Figure}~\ref{fig:continual-challenge} \inlinePassage{provides a conceptual illustration of cross-episode state persistence and the update mechanisms considered in this work.}
 
-\begin{figure*}[t]
+\begin{inlinefigure}
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/Fig_1.pdf}
+  \includegraphics[width=0.84\textwidth]{figures/Fig_1.pdf}
   \caption{\inlinePassage{Continual adaptation under recurring visual shifts.} \textbf{(a)} \inlinePassage{Model updates persist across episodes. The frames illustrate separate tasks. The hypothetical trajectories provide no evidence of control degradation or retention.} \textbf{(b)} \inlinePassage{CUG-JEPA weights feedback, anchors important parameters to pretrained values and conditionally restores the encoder head.}}
   \label{fig:continual-challenge}
-\end{figure*}
+\end{inlinefigure}
 
 To this end, we propose CUG-JEPA, a continual test-time adaptation framework for latent world models under sequential shifts in visual conditions. Within the MPC loop of planning, execution, adaptation, and replanning, CUG-JEPA retains model parameters and persistent state across episodes, prioritizes moderately uncertain feedback through non-monotonic uncertainty weighting, constrains important parameters from deviating from the pretrained state based on online parameter importance, and triggers local encoder restoration under severe drift, \inlinePassage{with the aim of regulating the trade-off between adaptation to current observations and retention of prior control capability}. The framework performs self-supervised adaptation using only real transitions naturally observed after action execution, with one gradient update per feedback step and no additional expert demonstrations. On the primary continual visual stream in PushObj with three unseen shapes and five random seeds, CUG-JEPA improves \inlinePassage{naive persistent AdaJEPA's} overall success rate from 37.3\% to 42.9\%. The ranking reverses on an additional batch that shares six tasks with the primary batch. Across all episodes, the gain falls to 3.0 percentage points. \inlinePassage{These results characterize task-sensitive performance under the evaluated protocol; they do not establish improved source-domain control retention.}
 
 \noindent Our \href{https://github.com/3450530868/CUG-JEPA}{\textcolor{blue!60!black}{GitHub repository}} includes the CUG-JEPA implementation and scripts to reproduce Table~1 from archived results. The \href{https://3450530868.github.io/CUG-JEPA/}{\textcolor{blue!60!black}{project page}} shows annotated PushObj rollouts and walks through an MPC decision.
 
-\section{Related Work}
+\section{RELATED WORK}
 
-\paragraph{JEPA world models and adaptive latent planning.}
+\subsection{JEPA world models and adaptive latent planning}
 Joint-Embedding Predictive Architectures learn compact representations of high-dimensional observations and action-conditioned latent dynamics through self-supervised prediction \citep{lecun2022path,sobal2025latentdynamics,assran2025vjepa2}. Predicting future representations rather than reconstructing observations provides a latent world model for evaluating candidate action sequences. Goal-conditioned planning combines these predictions with model predictive control (MPC), repeatedly optimizing actions toward an encoded goal \citep{garcia1989mpc,kouvaritakis2016mpc,zhou2025dinowm}. \citet{parthasarathy2025traintestgap} narrow the world-model train--test gap through data synthesis during training, but their model remains fixed during planning and is evaluated only in-distribution. Consequently, changing visual conditions can still misalign observations with learned representations and degrade the predictions on which action selection depends.
 
 AdaJEPA \citep{wang2026adajepa} addresses this deployment mismatch by incorporating self-supervised model correction into a plan--execute--adapt--replan loop. Real transitions obtained after executing actions supply prediction targets, allowing adaptation before the next MPC optimization without additional expert demonstrations. This closed-loop adaptation interface is the direct foundation of CUG-JEPA. The distinction concerns the lifetime of adapted state: AdaJEPA starts each episode from the same pretrained model, whereas CUG-JEPA carries parameters and continual adaptation state across episodes. We therefore study how to govern accumulated updates under recurring visual shifts, rather than introducing test-time adaptation to latent planning itself. The resulting challenge is to retain useful planning representations while exploiting current interaction feedback.
 
-\paragraph{Continual test-time adaptation and parameter retention.}
+\subsection{Continual test-time adaptation and parameter retention}
 Test-time adaptation updates models using unlabeled deployment inputs, often through self-supervised objectives or entropy minimization \citep{sun2020ttt,wang2021tent}. Persistent adaptation additionally requires managing forgetting and unreliable feedback. Moving from isolated test inputs to an evolving model makes preservation of the pretrained state a central concern throughout deployment. EATA \citep{niu2022eata} connects efficient adaptation with parameter retention, while CoTTA \citep{wang2022cotta} addresses changing test domains; later work further studies stability in dynamic open-world settings and online updates on video streams \citep{niu2023sar,wang2025videostreams}. Relevant strategies include sample selection, parameter regularization, teacher-based stabilization, and restoration of the pretrained state. These approaches largely originate in classification or perception. In closed-loop control, however, an update changes subsequent plans and actions, thereby changing the feedback available for later updates. Adaptation--retention conflicts can thus accumulate through interaction. CUG-JEPA integrates feedback selection, online parameter-importance protection, and conditional local restoration within MPC, rather than introducing these mechanisms individually.
 
-\paragraph{Uncertainty-guided adaptation in planning and control.}
+\subsection{Uncertainty-guided adaptation in planning and control}
 Online identification has long linked model updates to controller adaptation \citep{foigel1979idcom}. Online model-based reinforcement learning likewise updates dynamics models from interaction, but usually couples those updates to policy or value learning \citep{sutton1991dyna,thrun1990adaptiveworldmodel,hansen2022tdmpc,hansen2024tdmpc2}. Uncertainty can inform sample selection, risk assessment, and online updates, but these uses require different interpretations. Predictive risk concerns expected error or adverse consequences; an uncertainty proxy describes predictive variability under model perturbations; update value concerns whether learning from a transition improves subsequent behavior. These quantities need not coincide. CUG-JEPA measures prediction-loss variance for the same transition across repeated predictor-dropout passes, rather than directly estimating control improvement. Its non-monotonic uncertainty weighting emphasizes feedback near the buffer's median uncertainty instead of prioritizing ever-higher variance. Neither high uncertainty nor improved calibration alone establishes useful adaptation. CUG-JEPA differs by placing uncertainty weighting and long-term parameter governance together within a continual latent planning loop.
 
-\section{CUG-JEPA: Continual Test-Time Adaptation of Latent World Models}
+\section{METHODS}
 
 CUG-JEPA extends AdaJEPA's plan--execute--adapt--replan interface to continual test-time adaptation of a latent world model. Instead of restoring the pretrained state between episodes, it carries the updated model and continual adaptation state through deployment under changing visual conditions. \inlinePassage{We investigate how feedback weighting, parameter anchoring, and conditional restoration affect persistent adaptation within the MPC loop. The framework uses non-monotonic prediction-loss-variance weights, an online parameter-importance penalty around the pretrained state, and conditional local restoration triggered by monitored loss variation or latent distribution shift. These operations specify the proposed update rules rather than establishing a control-retention guarantee.} Figure~\ref{fig:cug-jepa-framework} summarizes these mechanisms and their coupling within the MPC loop.
 
-\begin{figure*}[t]
+\begin{inlinefigure}
   \centering
-  \includegraphics[width=0.90\textwidth]{figures/Fig_2.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/Fig_2.pdf}
   \caption{CUG-JEPA adapts after each executed action chunk. \textbf{(A)} A non-monotonic function of prediction-loss variance gives the most weight to segments near the buffer median. \textbf{(B)} A moving average of squared gradients determines the strength of anchoring. Severe drift triggers encoder-head restoration once the cooldown has elapsed.}
   \label{fig:cug-jepa-framework}
-\end{figure*}
+\end{inlinefigure}
 
 \subsection{Background: JEPA World Models and Closed-Loop Adaptation}
 
@@ -143,10 +141,10 @@ At each episode boundary, CUG-JEPA clears its recent-5 transition buffer while p
 
 Each iteration encodes the current and goal observations, plans with the current model using CEM, executes the first action chunk, and appends the observed transition to recent-5. It then estimates uncertainty weights, performs one weighted self-supervised update with parameter-importance anchoring, updates drift statistics, and conditionally restores the designated encoder head before replanning. Upon success or after 30 MPC iterations, interaction proceeds to the next episode without resetting parameters to the pretrained state.
 
-\paragraph{Continual interaction state.}
+\subsubsection{Continual interaction state}
 AdaJEPA's uniform feedback loss remains the underlying adaptation interface, with the same budget of one gradient step per feedback event. Additional dropout passes estimate weights rather than adding gradient updates. Recent-5 contains only the current episode's latest transitions. \inlinePassage{UG also disables contiguous-segment merging and combines Monte Carlo loss-variance estimation, non-monotonic weights, filtering, and weighted averaging. The AdaJEPA-to-UG comparison therefore does not isolate weighting.} \inlinePassage{A matched unmerged-uniform control is reported in Appendix}~\ref{sec:segment-ablation}.
 
-\paragraph{Non-monotonic uncertainty weighting.}
+\subsubsection{Non-monotonic uncertainty weighting}
 For each buffered segment $i$, we perform $K=10$ forward passes with predictor dropout enabled, obtaining scalar prediction losses $\ell_i^{(k)}$. Their prediction-loss variance, using denominator $K$, is
 \begin{equation}
 \bar\ell_i=\frac{1}{K}\sum_{k=1}^{K}\ell_i^{(k)},
@@ -177,7 +175,7 @@ We retain $S=\{i:w_i\geq0.05\}$, keeping a maximum-weight segment if $S$ is empt
 \end{equation}
 Here $\ell_i$ is the segment loss used for adaptation. This inverted-U rule favors uncertainty near the current buffer median, reducing the influence of potentially low-information and extremely uncertain feedback. Weights are relative to the current buffer, not an absolute uncertainty threshold shared across visual conditions. High variance is not identified with noise, nor is intermediate variance assumed to guarantee useful updates.
 
-\paragraph{Online parameter-importance protection.}
+\subsubsection{Online parameter-importance protection}
 Let $\theta_t$ collect adaptable parameters, $\theta_0$ their values in the pretrained state, and $g_t=\nabla_{\theta_t}\mathcal L_{\mathrm{UG}}$ the task gradient. We first update the gradient-squared importance estimate
 \begin{equation}
 F_t=\beta F_{t-1}+(1-\beta)g_t^{\odot 2},
@@ -194,12 +192,12 @@ g_t+2\lambda F_t\odot(\theta_t-\theta_0),
 \end{equation}
 Here $\odot$ and $\odot 2$ denote elementwise multiplication and squaring, respectively. The resulting gradient drives one Adam step. This Fisher-inspired online importance proxy is not exact Fisher information. Anchoring restricts displacement along important directions while allowing less constrained directions to adapt; it targets retention rather than guaranteeing faster adaptation.
 
-\paragraph{Drift monitoring and conditional restoration.}
+\subsubsection{Drift monitoring and conditional restoration}
 We track the coefficient of variation (CV) of the latest 10 prediction losses and latent distribution shift, measured by diagonal-Gaussian KL divergence from the current exponential-moving-average latent distribution to a source-domain anchor. After adaptation, latent KL $\geq2000$ or loss CV $\geq1.0$ triggers restoration if at least 20 MPC steps have elapsed since the previous restoration. Only the designated encoder head returns to its pretrained state; \inlinePassage{corresponding trainer importance/EMA states are cleared, while current drift-detector statistics and recent-5 are retained}. These thresholds specify the current restoration rule, not a protocol-independent stability guarantee.
 
 Planning at the next interaction step uses the resulting model, which also carries into subsequent episodes. Together, these mechanisms govern feedback selection, parameter retention, and conditional intervention during accumulated online updates. Further derivations of the uncertainty profile and protected update, together with explicit definitions of the drift statistics and restoration rule, are provided in Appendix~\ref{sec:appendix-derivations}.
 
-\section{Experimental Setup}
+\section{EXPERIMENTAL SETUP}
 
 \subsection{Tasks and Continual Visual Streams}
 
@@ -219,78 +217,101 @@ Mechanism and boundary-condition experiments use episode-reset protocols where s
 
 The primary endpoint is task success rate. \inlinePassage{For the original matrix, differences from naive persistent AdaJEPA use 15 paired shape--seed clusters.} We report paired cluster-bootstrap 95\% confidence intervals, raw sign-flip tests, and Holm-adjusted $p$-values \inlinePassage{across the original eight method-to-persistent comparisons}. Absolute success counts accompany the main rates. Exploratory episode-block and switch-aligned analyses are reported descriptively and are not used for confirmatory statistical claims. In particular, a confidence interval that crosses zero is not interpreted as evidence of improvement.
 
-\section{Experimental Results}
+\section{RESULTS}
 
 Figure~\ref{fig:end-to-end-results} summarizes end-to-end performance, paired effects, heterogeneity, and exploratory temporal diagnostics under continual visual shifts.
 
-\begin{figure*}[t]
+\begin{inlinefigure}
   \centering
-  \includegraphics[width=0.94\textwidth]{figures/Fig_3.pdf}
+  \includegraphics[width=0.92\textwidth]{figures/Fig_3.pdf}
   \caption{PushObj results. \textbf{(a)} Five-seed primary results (450 episodes per method). \textbf{(b)} Differences from naive persistent AdaJEPA with 95\% bootstrap intervals over 15 shape--seed clusters. None of eight contrasts is significant after Holm correction. \textbf{(c)} Success by shape, seed and batch. Six of the 90 additional start--goal state pairs also occur in the primary batch (two per shape). \textbf{(d)} Descriptive block gains, restricted mean delay to first success and throughput at 100 MPC steps.}
   \label{fig:end-to-end-results}
-\end{figure*}
+\end{inlinefigure}
 
-\paragraph{Primary continual-stream performance.}
+\subsection{Primary continual-stream performance}
 CUG-JEPA obtains the highest point estimate in the \inlinePassage{original nine-method matrix}, with 193 successes in 450 episodes (42.9\%), compared with 168 in 450 (37.3\%) for \inlinePassage{naive persistent AdaJEPA}. The paired difference is $+5.6$ percentage points with a 95\% cluster-bootstrap interval of $[+0.9,+10.0]$. The raw sign-flip test gives $p=0.0479$, but the comparison does not remain significant after correction across the eight method comparisons (Holm $p=0.3350$). Augmentation consistency and Mahalanobis each reach 42.0\%, only 0.9 points below CUG-JEPA. Heteroscedastic prediction reaches 40.7\%, UG+KP 40.2\%, LPE 39.6\%, UG 38.9\%, and Monte Carlo dropout 37.1\%. Thus, the evaluated matrix supports a favorable point estimate for CUG-JEPA, but not a claim of corrected statistical superiority over all alternatives.
 
-\paragraph{\inlinePassage{Matched state-lifetime controls.}}
+\subsection{Matched state-lifetime controls}
 \inlinePassage{Table}~\ref{tab:matched-five-methods} \inlinePassage{reports the matched rerun and CoTTA-style WM addition. Persistent AdaJEPA is 6.44 points below reset (Holm p=0.03296). CUG exceeds persistent by 5.56 points (Holm p=0.09570), but differs from reset by -0.89 points (Holm p=0.79053); corrected superiority over either is not established. These values use four prespecified contrasts. CUG exceeds the specified CoTTA-style WM adapter by 14.89 points (Holm p=0.00037 across three comparisons).} \inlinePassage{Full intervals and implementation qualifications are given in Appendices}~\ref{sec:matched-state-controls} \inlinePassage{and}~\ref{sec:cotta-comparison}.
 
 \input{main_matched_table.tex}
 
-\paragraph{Heterogeneity and task-set sensitivity.}
+\subsection{Heterogeneity and task-set sensitivity}
 On I, small tee and square, CUG-JEPA reaches 37.3\%, 56.0\% and 35.3\% success, respectively, versus 35.3\%, 50.7\% and 26.0\% for naive persistent AdaJEPA. Gains across the five seeds range from $+1.1$ to $+11.1$ points. The ranking reverses on the partially overlapping additional batch (Figure~\ref{fig:end-to-end-results}c). CUG-JEPA succeeds in 37/90 episodes (41.1\%) and persistent AdaJEPA in 46/90 (51.1\%). Across both batches, each of the four core methods contributes 540 episodes covering 507 distinct tasks. CUG-JEPA achieves 230/540 (42.6\%) versus 214/540 (39.6\%) for persistent AdaJEPA. The difference falls to $+3.0$ points (95\% interval $[-2.0,+7.8]$ over 18 paired streams, Holm $p=0.8833$ across three contrasts).
 
-\paragraph{Exploratory temporal diagnostics.}
+\subsection{Exploratory temporal diagnostics}
 \inlinePassage{Exploratory temporal summaries do not establish cumulative improvement or generally faster recovery after switches. Their unchanged values are reported in Appendix}~\ref{sec:original-temporal-diagnostics}.
 
 Figure~\ref{fig:mechanism-results} reports mechanism diagnostics and boundary conditions. These experiments clarify which effects are attributable to online adaptation, whether uncertainty scores identify update value, and where restoration or prediction-loss optimization fails to preserve control.
 
-\begin{figure*}[t]
+\begin{inlinefigure}
   \centering
-  \includegraphics[width=0.90\textwidth]{figures/Fig_4.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/Fig_4.pdf}
   \caption{Mechanism diagnostics. \textbf{(a)} Episode-reset adaptation versus frozen models, with UG shown where measured. \textbf{(b)} Weighting strategies and the paired calibration effect. \textbf{(c)} Control success on return to clean observations under different restoration thresholds. \textbf{(d)} In LeWorldModel, full fine-tuning reduces prediction error in environment B, yet both methods achieve 4\% control success there.}
   \label{fig:mechanism-results}
-\end{figure*}
+\end{inlinefigure}
 
-\paragraph{Value of online adaptation.}
+\subsection{Value of online adaptation}
 Episode-reset controls consistently show that adapting the latent world model is valuable. In the three-seed AdaJEPA reproduction, adaptation raises success from 9.3\% to 40.7\% with the gradient-descent planner and from 28.0\% to 51.3\% with CEM. On clean I, AdaJEPA reaches 50.3\% versus 25.3\% for the frozen model. Under fixed light salt-and-pepper noise, the corresponding rates are 47.5\% and 21.5\%. In the rapid-switch PushT protocol, they are 81.5\% and 53.2\%. These results establish the value of deployment-time adaptation, but they do not establish an additional benefit from uncertainty weighting: UG matches AdaJEPA at 47.5\% under fixed noise and reaches 80.3\% under rapid switching.
 
-\paragraph{\inlinePassage{Matched segmentation ablation.}}
+\subsection{Matched segmentation ablation}
 \inlinePassage{In the separate controlled SR@20 protocol, disabling merging alone gives 34.0\% versus 32.6\% (+1.39 points, 95\% CI spanning zero). On the matched I/square subset, UG and unmerged uniform adaptation reach 26.04\% and 25.00\%. Component-removal results do not establish independent UG or restoration benefits.} \inlinePassage{Protocol differences and complete matched ablations appear in Appendix}~\ref{sec:segment-ablation}.
 
-\paragraph{Does uncertainty identify update value?}
+\subsection{Does uncertainty identify update value?}
 In the calibration study, uniform weighting reaches 49.5\% streaming success, loss-variance weighting 50.4\%, vector-variance weighting 51.3\%, online calibration 51.5\%, and shuffled weights 53.5\%. The exact paired difference between online calibration and loss-variance weighting is $+1.07$ points with a 95\% interval of $[-1.33,+3.47]$, below the pre-specified $+5$ point practical target. Shuffling the correspondence between samples and weights does not reduce the point estimate. The uncertainty signal may therefore contain risk information, but the current weighting rule has not been shown to identify which transition will produce a useful control update.
 
-\paragraph{Parameter recovery under continual updates.}
+\subsection{Parameter recovery under continual updates}
 In the return-to-clean experiment, carrying the adapted model without restoration achieves 56.1\% success after returning to the clean environment. The P95, P99, and P99.5 restoration thresholds reach 49.7\%, 49.1\%, and 53.0\%, respectively. P99.5 reduces the measured forgetting difference relative to less conservative thresholds, but its absolute return success and aggregate score remain below the no-restoration condition. Fixed-threshold local restoration is therefore a boundary mechanism rather than a universally beneficial solution.
 
-\paragraph{Prediction loss versus control success.}
+\subsection{Prediction loss versus control success}
 The separate LeWorldModel diagnostic \citep{maes2026leworldmodel} changes both visual appearance and dynamics, so it is not direct evidence for the primary visual-only protocol. Nevertheless, it exposes a central failure mode. Continual adaptation and full fine-tuning achieve environment-$B$ prediction MSE values of 0.0142 and 0.0078, yet both obtain only 4\% control success in $B$. When returned to $A'$, their control success falls from the 95\% source-domain level to 5\% and 0\%, respectively. The lowest prediction loss thus coincides with neither improved control nor preserved planning capability.
 
-\paragraph{\inlinePassage{Measured online cost.}}
+\subsection{Measured online cost}
 \inlinePassage{On an RTX 5080, the SR@30 planning-plus-adaptation median increases from 0.7950 s for persistent AdaJEPA to 1.0401 s for CUG (+30.8\%); adaptation alone rises from 0.0316 s to 0.2746 s (approximately 8.7 times). These timings exclude full simulation, loading, and probes.} \inlinePassage{P95 latency, memory and measurement scope are reported in Appendix}~\ref{sec:online-cost}.
 
-\subsection{Scope and Limitations}
+\section{DISCUSSION}
+\subsection{Scope and limitations}
 
 The current evidence is limited to simulated visual-condition changes, primarily with an AdaJEPA base model and PushObj, plus targeted PushT and LeWorldModel diagnostics. It does not establish robustness to dynamics changes, real-camera shifts, real-robot deployment, or other world-model families. The reversal on the additional batch illustrates sensitivity to task sampling. Since both batches use seed 100 and share six tasks, we do not treat the additional batch as an independent replication. The method ladder lacks a complete factorial ablation with matched effective update strength. The switch-aligned analysis is exploratory because successful episodes can alter exposure timing and goals are not phase matched. Future evaluation should use forced switches from shared checkpoints, independent task batches, complete component ablations, a second control task and world-model base, \inlinePassage{and shared-input compute benchmarks beyond the operational latency measurements reported here}.
 
-\section{Conclusion}
+\section{CONCLUSIONS}
 
 This paper presented CUG-JEPA, a continual-adaptation framework for latent world models under sequential shifts in visual conditions. By embedding uncertainty-guided feedback weighting, online parameter-importance protection, and conditional local restoration into the MPC loop, CUG-JEPA combines the use of interactive feedback with constraints on cumulative parameter updates, exploring an alternative to both \inlinePassage{episode-wise model resetting} and unconstrained continual adaptation.
 
 CUG-JEPA scores 5.6 points above naive persistent AdaJEPA on the primary stream and 10.0 points below it on the partially overlapping additional batch. Across all episodes, the difference is $+3.0$ points. \inlinePassage{The evaluated benefits are task-sensitive, and improved source-domain control retention remains unestablished. These findings motivate direct evaluation of both task success and retained control capability when world models carry updates across episodes.}
 
-\section*{AI Use Statement}
-
+\section*{DECLARATIONS}
+\subsection*{Acknowledgments}
+The authors thank the members of the research group at Zhejiang University for their constructive discussions and valuable feedback on this work.
+\newpage\begingroup
+\setlength{\parskip}{1pt}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-5pt}{1pt}{\normalfont\normalsize\bfseries\raggedright}}
+\makeatother
+\subsection*{Authors' contributions}
+\textbf{He S:} Conceptualization, Methodology, Software, Investigation, Data curation, Formal analysis, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.\\
+\textbf{Wang Z:} Writing -- review \& editing.\\
+\textbf{Pan J:} Resources, Writing -- review \& editing.\\
+\textbf{Yang Y:} Conceptualization, Supervision, Writing -- review \& editing.
+\subsection*{Availability of data and materials}
+The implementation, evaluation configurations, archived stream counts and paired tests for the five-method PushObj comparison are available at \url{https://github.com/3450530868/CUG-JEPA}. The repository does not include all raw logs or task states for the historical experiments. Annotated rollouts are available at \url{https://3450530868.github.io/CUG-JEPA/}.
+\subsection*{AI and AI-assisted tools statement}
 Generative AI tools, including OpenAI Codex, were used to assist with language editing, manuscript organization, literature retrieval, bibliographic verification, and software-code editing. They were also used to draft or revise portions of the manuscript and, where applicable, to provide feedback on experimental design and result interpretation. All AI-assisted text, citations, code, analyses, and reported results were manually reviewed and verified by the authors. Generative AI was not used to generate experimental datasets or prove mathematical claims. The authors take full responsibility for the final content of this work.
-
-\bibliographystyle{iclr2027_conference}
-\bibliography{references}
-
+\subsection*{Financial support and sponsorship}
+None.
+\subsection*{Conflicts of interest}
+All authors declared that there are no conflicts of interest.
+\subsection*{Ethical approval and consent to participate}
+Not applicable.
+\subsection*{Consent for publication}
+Not applicable.
+\subsection*{Copyright}
+\textcopyright{} The Author(s).\par\endgroup
+\clearpage\input{references-ir.tex}
+\clearpage
 \appendix
 
-\section{Environments and Data}
+\section{ENVIRONMENTS AND DATA}
 
 \subsection{Main Continual Visual Stream on PushObj}
 
@@ -306,10 +327,9 @@ The rapid-switch diagnostic uses the original T-shaped PushT environment and 200
 
 The LeWorldModel \citep{maes2026leworldmodel} $A\rightarrow B\rightarrow A'$ study is a separate retention diagnostic rather than part of the primary PushObj benchmark. Environment $B$ jointly changes visual appearance, friction, and action scaling. Each method runs for 50 episodes in $B$ and is then evaluated for 20 episodes in $A'$. This study tests whether prediction error, control success, and return-to-source retention agree, and its results are not pooled with success rates from the observation-only PushObj benchmark. The PointMaze-Medium dynamics shifts and Diverse PointMaze layout shifts in the AdaJEPA appendix are not currently included in the formal CUG-JEPA evaluation; accordingly, this paper reports no CUG-JEPA results for those environments.
 
-\clearpage
-\section{Experimental Details}
-\setcounter{equation}{0}
-\renewcommand{\theequation}{B\arabic{equation}}
+\section{EXPERIMENTAL DETAILS}
+
+
 \setcounter{table}{0}
 \renewcommand{\thetable}{B\arabic{table}}
 \renewcommand{\theHtable}{appendixB.\arabic{table}}
@@ -319,7 +339,7 @@ The LeWorldModel \citep{maes2026leworldmodel} $A\rightarrow B\rightarrow A'$ stu
 
 This section expands the operational definitions in Section~\ref{sec:continual-plan-adapt}. The derivations clarify algebraic properties of the implemented weighting, protection, and restoration rules; they do not constitute a convergence or closed-loop stability guarantee.
 
-\paragraph{Shape of the uncertainty-weighting function.}
+\subsubsection{Shape of the uncertainty-weighting function}
 For $m>0$, define the log-relative uncertainty $r_i=\log(v_i/m)$. Before applying the numerical floor in Equation~\ref{eq:uncertainty-weight}, the weighting rule can be written as
 \begin{equation}
 r_i=\log\frac{v_i}{m},
@@ -336,7 +356,7 @@ For $v_i>0$, differentiating with respect to the uncertainty gives
 \end{equation}
 Because $w_i>0$, the derivative is positive when $v_i<m$, zero at $v_i=m$, and negative when $v_i>m$. Hence $w_i$ reaches its maximum at the buffer median and decreases when uncertainty moves away from that median in either multiplicative direction. The $10^{-8}$ floor in Equation~\ref{eq:uncertainty-weight} only prevents an undefined logarithm; this derivative applies outside the clipped region.
 
-\paragraph{Importance-weighted quadratic anchoring.}
+\subsubsection{Importance-weighted quadratic anchoring}
 After computing $g_t=\nabla_{\theta_t}\mathcal L_{\mathrm{UG}}$ and updating $F_t$ with Equation~\ref{eq:importance}, consider the protected objective
 \begin{equation}
 \begin{aligned}
@@ -360,7 +380,7 @@ g_t+2\lambda F_t\odot(\theta_t-\theta_0),
 \end{equation}
 which is the gradient in Equation~\ref{eq:protected-gradient}. Since $F_t$ is an exponential moving average of squared gradients, its entries are nonnegative, and Equation~\ref{eq:appendix-protected-objective} defines a positive-semidefinite quadratic penalty. Parameters with larger accumulated importance therefore receive stronger resistance to displacement from the pretrained state. This interpretation does not make $F_t$ exact Fisher information.
 
-\paragraph{Drift statistics and restoration trigger.}
+\subsubsection{Drift statistics and restoration trigger}
 Let $n_t\leq H$ denote the number of available losses in the sliding window, with $H=10$. For $n_t\geq2$, the implemented loss coefficient of variation is
 \begin{equation}
 \begin{aligned}
@@ -406,7 +426,7 @@ When $R_t=1$, the designated encoder head is restored to its pretrained value, \
 
 CUG-JEPA inherits AdaJEPA's released checkpoint, model architecture, and planning configuration, changing only the lifetime and governance of deployment-time updates. Unless stated otherwise, the primary continual experiments use the frozen settings in Table~\ref{tab:appendix-hparams}. Pretraining was not rerun in this study, so the released-checkpoint properties and deployment-time parameters are reported separately.
 
-\begin{table*}[t]
+\begin{table*}[!htbp]
 \caption{Fixed implementation and hyperparameters used in the primary continual experiments.}
 \label{tab:appendix-hparams}
 \vspace{3pt}
@@ -453,7 +473,7 @@ CUG-JEPA inherits AdaJEPA's released checkpoint, model architecture, and plannin
 
 Whereas AdaJEPA primarily studies whether to adapt at test time, CUG-JEPA focuses on whether feedback selection, parameter protection, and conditional intervention can govern accumulated updates once adaptation state persists across episodes. Protocols remain separate: success rates are not pooled across tasks, parameter lifecycles, or sample sizes. Section~5 reports the outcomes; Table~\ref{tab:appendix-matrix} records the design scale and role of each \inlinePassage{original-submission evidence block; the additional matched controls, ablations, and costs are reported separately in Appendix}~\ref{sec:additional-matched-controls}.
 
-\begin{table*}[t]
+\begin{table*}[!htbp]
 \caption{Experimental and ablation matrix. Each protocol is analyzed separately.}
 \label{tab:appendix-matrix}
 \vspace{3pt}
@@ -486,19 +506,20 @@ Whereas AdaJEPA primarily studies whether to adapt at test time, CUG-JEPA focuse
 
 AdaJEPA Appendix B also contains systematic ablations of adaptation layers, learning rate and gradient steps, replay-buffer design, and offline training-data scale. CUG-JEPA fixes the released settings as its baseline: it does not rerun the training-scale study or present AdaJEPA's layer-selection ablation as a new CUG-JEPA result. The corresponding new evidence instead consists of the component matrix, alternative-UQ, calibration, restoration, and rapid-switch diagnostics under persistent parameter lifecycles. Consequently, AdaJEPA findings such as robustness to layer choice or larger gains under data scarcity are treated only as baseline context and are not restated as experimental findings of CUG-JEPA.
 
-\section{Visualization of Planning Trajectories}
+\clearpage
+\section{VISUALIZATION OF PLANNING TRAJECTORIES}
 \setcounter{figure}{0}
 \renewcommand{\thefigure}{C\arabic{figure}}
 \renewcommand{\theHfigure}{appendixC.\arabic{figure}}
 
 CUG-JEPA retains developmental planning visualizations under four fixed visual conditions. At each MPC replanning point, the same candidate action sequence is rolled out in two ways: the Simulator row executes the sequence under the true environment dynamics, whereas the Decoder row maps the world model's imagined latent rollout back to pixels; the rightmost column shows the goal observation. Each panel in Figure~\ref{fig:appendix-planning-rollout} selects six evenly spaced frames from one source-traceable replanning rollout and retains its original goal column. All four panels use seed 100 and the same CUG-JEPA development visualization configuration. Panel (a) is a successful I-shaped sample under blur, panel (b) a successful small-tee sample under SNP1, panel (c) a successful square sample under SNP5, and panel (d) a failed I-shaped sample under dark. The figure is used to inspect geometric agreement and failure patterns across visual conditions, not to estimate a method effect.
 
-\begin{figure*}[t]
+\begin{inlinefigure}
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/Fig_C1.pdf}
+  \includegraphics[width=0.90\textwidth]{figures/Fig_C1.pdf}
   \caption{Four tasks at seed 100. Each panel shows six frames for the same candidate actions in the simulator and the world model, followed by the goal. Blur, SNP1 and SNP5 show successful trials. The Dark trial fails. The tasks differ across panels, so these examples cannot establish a paired comparison or an aggregate success rate.}
   \label{fig:appendix-planning-rollout}
-\end{figure*}
+\end{inlinefigure}
 
 The four-condition visualization is intended as a qualitative illustration rather than a controlled method comparison. The panels correspond to different tasks, so shapes, targets, and outcomes are not fully matched, and the dark panel retains its observed failure. We therefore make no claim that CUG-JEPA qualitatively outperforms AdaJEPA. A strict paired comparison would require frozen task, seed, noise, and initial state across methods.
 

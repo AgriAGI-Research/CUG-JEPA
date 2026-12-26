@@ -54,7 +54,7 @@ The ranking reversed on the additional batch. The two batches share tasks and th
 
 ## Contents and status
 
-- [`paper/`](paper/README.md) contains the IR-v2 [PDF](paper/CUG-JEPA.pdf) and the earlier r3 [TeX source](paper/source/main.tex), [Overleaf archive](paper/CUG-JEPA_r3_Overleaf.zip), [verification record](paper/QA/verification.json) and [Chinese audit notes](paper/RECORD_zh.md).
+- [IR-v2 manuscript](paper/README.md) · [PDF](paper/CUG-JEPA.pdf) · [LaTeX source](paper/source/main.tex) · [Overleaf ZIP](paper/CUG-JEPA_IR-v2_Overleaf.zip). See the [r3 verification record](paper/QA/verification.json) and [Chinese audit notes](paper/RECORD_zh.md) for historical checks.
 - [`docs/`](docs/index.html) is the self-contained project page with figures, video, captions, scripts and [downloadable result tables](docs/assets/data/results.zip).
 - [`software/`](software/README.md) contains the main evaluation code, configurations, launch scripts, archived counts and offline tests. The model and target segments are [external inputs](software/ENVIRONMENT.md).
 

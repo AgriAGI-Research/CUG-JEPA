@@ -1,19 +1,19 @@
-\clearpage
+
 \raggedbottom
 \setcounter{table}{0}
 \renewcommand{\thetable}{D\arabic{table}}
 \renewcommand{\theHtable}{appendixD.\arabic{table}}
 
 \begin{insetPassage}
-\section{Comparison with a CoTTA-Style World-Model Adapter}
+\section{COMPARISON WITH A COTTA-STYLE WORLD-MODEL ADAPTER}
 \label{sec:cotta-comparison}
 
-\paragraph{Evaluation protocol.}
+\subsection{Evaluation protocol}
 We additionally evaluate a task-adapted CoTTA-style world-model adapter, motivated by the teacher stabilization and stochastic restoration mechanisms of CoTTA \citep{wang2022cotta}. The evaluation follows the original PushObj continual-stream protocol: three held-out shapes (I, small tee, and square), five seeds (100--500), and 30 episodes per shape--seed stream, with at most 30 MPC iterations per episode. Visual conditions advance with the actual interaction clock, switching every 100 MPC steps through four corruptions for two cycles before returning to clean observations. The 15 adapter runs match the task states, initial and goal observations, checkpoint, and protocol configuration of the four-method rerun in Table~\ref{tab:cotta-main-comparison}. Actions and subsequent observations can differ across methods; the interaction-driven clock can consequently produce different later corruption exposures. This is not the separate SR@20 supplementary protocol.
 \end{insetPassage}
 
 \begin{insetPassage}
-\paragraph{World-model transfer of CoTTA.}
+\subsection{World-model transfer of CoTTA}
 We use the official CoTTA source pinned to commit \texttt{c212a204b32be4005092e4323105a24a29ad2952}. The adapter maintains an independent exponential-moving-average teacher, which supplies the model used by actual MPC planning. We retain 32-view augmentation-averaged update targets, teacher decay 0.999, elementwise stochastic restoration of student parameters to their pretrained values with probability 0.01, and a persistent Adam optimizer. The trainable parameter subset and learning rates are fixed to the AdaJEPA settings without tuning on these evaluation streams.
 \end{insetPassage}
 
@@ -49,7 +49,7 @@ The task requires latent transition prediction rather than class probabilities. 
 \end{insetPassage}
 
 \begin{insetPassage}
-\paragraph{Paired results.}
+\subsection{Paired results}
 CUG-JEPA exceeds this adapter by 14.89 percentage points and has higher success in 14 of the 15 paired streams. Inference uses whole shape--seed streams, with seed resampling within each fixed shape for the paired bootstrap and an exact paired sign-flip test. Individual episodes are not treated as independent replicates. Table~\ref{tab:cotta-paired-comparison} reports unadjusted 95\% intervals and Holm-adjusted $p$-values over the three prespecified comparisons against this adapter. This three-comparison family is separate from the submitted paper's eight-comparison family and the four-method rerun's four-comparison family.
 \end{insetPassage}
 
@@ -79,7 +79,7 @@ CUG-JEPA exceeds this adapter by 14.89 percentage points and has higher success 
 \end{insetPassage}
 
 \begin{insetPassage}
-\paragraph{Access assumptions and interpretation.}
+\subsection{Access assumptions and interpretation}
 CUG-JEPA retains the original implementation's anchor computed from the clean initial observations of all tasks in a run, including tasks encountered later. This is transductive calibration access, not a strictly causal, source-free deployment setting. The comparison does not equalize this anchor access or optimizer-state semantics: the CoTTA-style adapter retains Adam state, whereas the AdaJEPA/CUG adaptation path recreates the optimizer at each adaptation call. These differences are part of the evaluated implementations and prevent attributing the gap to any single component.
 \end{insetPassage}
 
@@ -87,4 +87,4 @@ CUG-JEPA retains the original implementation's anchor computed from the clean in
 The result establishes a performance difference against this specified adapter under the evaluated protocol. It does not establish superiority over official CoTTA on its original tasks, over all continual TTA methods, or over episode-reset AdaJEPA, whose point estimate is higher. In the separate four-method rerun, CUG-JEPA minus episode-reset AdaJEPA is $-0.89$ points (95\% CI $[-5.11,+3.33]$, Holm $p=0.79053$ across four prespecified comparisons), while CUG-JEPA minus naive persistent AdaJEPA is $+5.56$ points (95\% CI $[+1.33,+10.00]$, Holm $p=0.09570$). Neither comparison establishes corrected superiority. The CoTTA-style comparison also does not independently validate uncertainty weighting, conditional restoration, or protection against control-level forgetting. The earlier two-view, student-planning CoTTA-inspired SR@20 experiment is a different implementation and protocol; its result is not pooled with this comparison.
 \end{insetPassage}
 
-\clearpage
+
