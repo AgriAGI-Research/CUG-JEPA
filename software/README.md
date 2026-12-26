@@ -1,6 +1,6 @@
 # PushObj evaluation and analysis
 
-Run all commands from `software/`. The main result is Table 1 of the anonymous draft. The [result files](results/README.md) and analysis commands are usable without the web page or manuscript.
+Run all commands from `software/`. The main result is Table 1 of the preprint. The [result files](results/README.md) and analysis commands are usable without the web page or manuscript.
 
 ## Recompute the archived results locally
 

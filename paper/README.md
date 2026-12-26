@@ -1,6 +1,6 @@
 # CUG-JEPA manuscript
 
-**CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts** is an anonymous research draft (r3). The 21-page PDF includes the references and appendices. The manuscript may change before publication.
+**CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts** is a preprint by Siyu He, Zonghui Wang, Jinming Pan & Yefeng Yang (Zhejiang University). The 21-page PDF includes the references and appendices. The manuscript may change before publication.
 
 ## Task batches in r3
 
@@ -10,7 +10,7 @@ Figure 3(c) shows the reversal in success rates. Section 5 counts every run once
 
 ## Availability
 
-The r3 manuscript is published in this repository: `CUG-JEPA.pdf`, `source/`, the Overleaf archive `CUG-JEPA_r3_Overleaf.zip`, the verification record in `QA/` and the Chinese audit notes in `RECORD_zh.md`. Relative to the r3 review copy, the figure widths were scaled below the text width (0.86, 0.90, 0.94, 0.90 and 0.92 of `\textwidth` for Figures 1, 2, 3, 4 and C1); text, tables and the 21-page pagination are unchanged. `SHA256SUMS` lists hashes for the distributed PDF and archive.
+The public preprint includes author details and links to the code and project page. Use `CUG-JEPA.pdf`, `source/` or `CUG-JEPA_r3_Overleaf.zip`. See `SHA256SUMS` for the PDF and archive hashes. The files in `QA/` and `RECORD_zh.md` document the earlier r3 review copy.
 
 ## Build the PDF
 
@@ -35,4 +35,4 @@ For a hosted LaTeX editor, upload the contents of `source`, keep the directory s
 
 The manuscript uses the conference style and bibliography style, the `natbib` and `fancyhdr` packages, and the bundled math macros. The local files retain their original notices.
 
-The r3 source pairs `natbib.sty` with its matching `natbib.dtx` from [TeX Live’s natbib 8.31b](https://ctan.org/pkg/natbib). Keep the pair together if distributing this bundled dependency. An offline rebuild with Tectonic 0.17.0 matched the supplied PDF’s extracted text and 108 dpi rendering on all 21 pages.
+The r3 source pairs `natbib.sty` with its matching `natbib.dtx` from [TeX Live’s natbib 8.31b](https://ctan.org/pkg/natbib). Keep the pair together if distributing this bundled dependency.

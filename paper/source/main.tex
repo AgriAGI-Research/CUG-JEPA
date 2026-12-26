@@ -25,7 +25,7 @@
 \usepackage{tabularx}
 \usepackage{hyperref}
 \usepackage{url}
-\hypersetup{hidelinks}
+\hypersetup{hidelinks,pdfauthor={Siyu He, Zonghui Wang, Jinming Pan, Yefeng Yang}}
 
 % Preserve line breaks and passage widths in the distributed manuscript.
 \usepackage{xcolor}
@@ -42,17 +42,20 @@
 
 \title{CUG-JEPA: Continual Test-Time Adaptation of\\Latent World Models under Visual Condition Shifts}
 
-\author{Anonymous Authors}
+\author{Siyu He, Zonghui Wang, Jinming Pan \& Yefeng Yang\\
+Zhejiang University\\
+\href{mailto:3230100608@zju.edu.cn}{\texttt{3230100608@zju.edu.cn}}}
 
-% Leave this commented for an anonymous submission.
-% \iclrfinalcopy
+% Public preprint with author names and no review line numbers.
+\iclrfinalcopy
 
 \begin{document}
 
 \maketitle
+\lhead{Preprint}
 
 \begin{abstract}
-Latent world models can exploit interactive feedback to improve planning, yet single-episode adaptation does not amount to reliable learning under continual deployment: resetting the model after each episode discards previously acquired corrections, whereas unconstrained continual updates may accumulate negative transfer and catastrophic forgetting. To address this challenge, we propose CUG-JEPA, a continual test-time adaptation framework for sequential shifts in visual conditions. Within the closed loop of model predictive control, CUG-JEPA jointly combines non-monotonic uncertainty weighting, online parameter-importance protection, and conditional local restoration, preserving model state across episodes while balancing adaptation to the current environment against long-term knowledge retention. At deployment time, the model uses real transitions naturally observed after action execution as self-supervision, without requiring additional expert demonstrations. On the primary PushObj stream with three unseen shapes and five seeds, CUG-JEPA performs one gradient update per feedback step and achieves 42.9\% success versus 37.3\% for naive persistent AdaJEPA, a gain of 5.6 percentage points. The ranking reverses on an additional batch (41.1\% versus 51.1\%). Six of its 90 start--goal state pairs also occur in the primary batch. The observed advantage thus varies across task batches.
+Latent world models can exploit interactive feedback to improve planning, yet single-episode adaptation does not amount to reliable learning under continual deployment: resetting the model after each episode discards previously acquired corrections, whereas unconstrained continual updates may accumulate negative transfer and catastrophic forgetting. To address this challenge, we propose CUG-JEPA, a continual test-time adaptation framework for sequential shifts in visual conditions. Within the closed loop of model predictive control, CUG-JEPA jointly combines non-monotonic uncertainty weighting, online parameter-importance protection, and conditional local restoration, preserving model state across episodes while balancing adaptation to the current environment against long-term knowledge retention. At deployment time, the model uses real transitions naturally observed after action execution as self-supervision, without requiring additional expert demonstrations. On the primary PushObj stream with three unseen shapes and five seeds, CUG-JEPA performs one gradient update per feedback step and achieves 42.9\% success versus 37.3\% for naive persistent AdaJEPA, a gain of 5.6 percentage points. The ranking reverses on an additional batch (41.1\% versus 51.1\%). Six of its 90 start--goal state pairs also occur in the primary batch. The observed advantage thus varies across task batches. Code is available at \url{https://github.com/3450530868/CUG-JEPA}.
 \end{abstract}
 
 \section{Introduction}
@@ -69,6 +72,8 @@ The long-term objective of latent world models is to capture environmental dynam
 \end{figure*}
 
 To this end, we propose CUG-JEPA, a continual test-time adaptation framework for latent world models under sequential shifts in visual conditions. Within the MPC loop of planning, execution, adaptation, and replanning, CUG-JEPA retains model parameters and persistent state across episodes, prioritizes moderately uncertain feedback through non-monotonic uncertainty weighting, constrains important parameters from deviating from the pretrained state based on online parameter importance, and triggers local encoder restoration under severe drift, \inlinePassage{with the aim of regulating the trade-off between adaptation to current observations and retention of prior control capability}. The framework performs self-supervised adaptation using only real transitions naturally observed after action execution, with one gradient update per feedback step and no additional expert demonstrations. On the primary continual visual stream in PushObj with three unseen shapes and five random seeds, CUG-JEPA improves \inlinePassage{naive persistent AdaJEPA's} overall success rate from 37.3\% to 42.9\%. The ranking reverses on an additional batch that shares six tasks with the primary batch. Across all episodes, the gain falls to 3.0 percentage points. \inlinePassage{These results characterize task-sensitive performance under the evaluated protocol; they do not establish improved source-domain control retention.}
+
+\noindent Our \href{https://github.com/3450530868/CUG-JEPA}{\textcolor{blue!60!black}{GitHub repository}} includes the CUG-JEPA implementation and scripts to reproduce Table~1 from archived results. The \href{https://3450530868.github.io/CUG-JEPA/}{\textcolor{blue!60!black}{project page}} shows annotated PushObj rollouts and walks through an MPC decision.
 
 \section{Related Work}
 

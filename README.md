@@ -2,6 +2,9 @@
 
 **Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts**
 
+Siyu He, Zonghui Wang, Jinming Pan & Yefeng Yang<br>
+Zhejiang University
+
 ![PushObj under changing visual conditions](docs/assets/figures/cover.png)
 
 [Manuscript (PDF)](paper/CUG-JEPA.pdf) · [Manuscript notes](paper/README.md) · [Project page](https://3450530868.github.io/CUG-JEPA/) · [Project page source](docs/index.html) · [Evaluation guide](software/README.md) · [Paired statistics](software/results/README.md)
