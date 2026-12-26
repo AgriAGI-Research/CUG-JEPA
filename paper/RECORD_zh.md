@@ -1,6 +1,6 @@
 # CUG-JEPA r3 任务批次核对记录
 
-[r3 核验 PDF](QA/main.pdf) · [r3 LaTeX 工程](QA/CUG-JEPA_r3_Overleaf.zip) · [当前 IR-v2 稿件](README.md) · [相对 r2 的逐行改动](QA/main.diff)
+[r3 核验 PDF](QA/main.pdf) · [r3 LaTeX 工程](QA/CUG-JEPA_r3_Overleaf.zip) · [当前 IR-v3 稿件](README.md) · [相对 r2 的逐行改动](QA/main.diff)
 
 基于开源准备区的匿名 r2 重绘清稿及配套 natbib 8.31b 生成独立副本。原始论文、开源准备区和原始实验记录保留不变。此次仅复核存档，没有重跑模型或仿真。
 

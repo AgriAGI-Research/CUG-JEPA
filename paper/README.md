@@ -1,6 +1,6 @@
 # CUG-JEPA manuscript
 
-**CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts** is a preprint by Siyu He, Zonghui Wang, Jinming Pan & Yefeng Yang (Zhejiang University). The 32-page IR-v2 PDF includes the references and appendices. The manuscript may change before publication.
+**CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts** is a preprint by Siyu He, Zonghui Wang, Jinming Pan & Yefeng Yang (Zhejiang University). The 33-page IR-v3 PDF includes the references and appendices. The manuscript may change before publication.
 
 ## Task batches
 
@@ -8,13 +8,13 @@ Section 4.1 defines a task by its shape and physical start and goal states. The 
 
 Figure 3(c) shows the reversal in success rates. Section 5 counts every run once, including all 540 episodes per core method over 507 distinct tasks. Table B2 accounts for 135 primary runs plus 12 additional runs, giving 4,410 episodes in 147 runs. The matched reruns in Table 1 are reported separately.
 
-## IR-v2 files
+## IR-v3 files
 
-[PDF](CUG-JEPA.pdf) · [LaTeX source](source/main.tex) · [Overleaf ZIP](CUG-JEPA_IR-v2_Overleaf.zip) · [SHA-256 checksums](SHA256SUMS)
+[PDF](CUG-JEPA.pdf) · [LaTeX source](source/main.tex) · [Overleaf ZIP](CUG-JEPA_IR-v3_Overleaf.zip) · [SHA-256 checksums](SHA256SUMS)
 
 The ZIP contains the same 13 files as `source/`. The [QA archive](QA/) and [Chinese audit notes](RECORD_zh.md) document the earlier r3 review copy.
 
-## Build IR-v2
+## Build IR-v3
 
 In Overleaf, upload the ZIP as a new project, set the compiler to **XeLaTeX** and use `main.tex` as the main document. The manuscript loads the numbered references directly from `references-ir.tex`. No BibTeX step is required. The source also includes `references.bib` for reference management.
 

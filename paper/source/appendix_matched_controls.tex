@@ -1,4 +1,3 @@
-
 \raggedbottom
 \setcounter{table}{0}
 \renewcommand{\thetable}{E\arabic{table}}
@@ -12,7 +11,7 @@ The additional evaluations below address model-state lifetime, segment handling,
 \end{insetPassage}
 
 \begin{insetPassage}
-\subsection{State-Lifetime Controls in the Original SR@30 Protocol}
+\subsection{State-lifetime controls in the original SR@30 protocol}
 \label{sec:matched-state-controls}
 
 The four-method rerun comprises 60 runs: Frozen, episode-reset AdaJEPA, naive persistent AdaJEPA, and CUG-JEPA, each evaluated on three shapes and five seeds with 30 episodes per stream and at most 30 MPC iterations per episode. It uses the original task states, initial and goal observations, first-observation treatment, checkpoint, and RNG lifecycle. The visual clock advances with actual interaction, switching every 100 MPC steps through blur, SNP1, SNP5, and dark for two cycles before returning to clean. Successful early termination can change later visual exposure across methods. No external episode-slot clock or additional per-episode reseeding is introduced.
@@ -23,6 +22,7 @@ The saved configuration of the original 37.3\% AdaJEPA baseline sets \texttt{con
 \end{insetPassage}
 
 \begin{insetPassage}
+Table~\ref{tab:state-lifetime-controls} shows which parameters and optimizer states each control retains.\par\nopagebreak
 \noindent\begin{minipage}{\linewidth}
 \csname @namedef\endcsname{@captype}{table}
 \small
@@ -47,6 +47,7 @@ The saved configuration of the original 37.3\% AdaJEPA baseline sets \texttt{con
   CUG-JEPA & Adapted weights carried, subject to conditional encoder restoration & Fresh Adam per adaptation call; importance and drift state carried across episodes \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{192E42}\hrule height 0.65pt\endgroup\vskip 0pt}
 \end{tabular}
+\irnote{The recent-5 buffer stores at most five feedback segments. Adam denotes adaptive moment estimation.}
 \par
 \end{minipage}
 \end{insetPassage}
@@ -56,10 +57,11 @@ CUG retains the original source-anchor construction from the clean initial obser
 \end{insetPassage}
 
 \begin{insetPassage}
+Table~\ref{tab:matched-state-inference} reports the four paired comparisons across the 15 matched streams.\par\nopagebreak
 \noindent\begin{minipage}{\linewidth}
 \csname @namedef\endcsname{@captype}{table}
 \small
-\caption{Four prespecified SR@30 contrasts over 15 paired shape--seed streams. Effects and unadjusted 95\% bootstrap intervals are in percentage points; $p$ is the exact two-sided sign-flip value, followed by Holm correction over these four contrasts.}
+\caption{Four prespecified SR@30 contrasts over 15 paired shape--seed streams. Effects and unadjusted 95\% bootstrap intervals are in percentage points; $P$ is the exact two-sided sign-flip value, followed by Holm correction over these four contrasts.}
 \label{tab:matched-state-inference}
 \vspace{3pt}
 \centering
@@ -69,7 +71,7 @@ CUG retains the original source-anchor construction from the clean initial obser
 \renewcommand{\arraystretch}{1.14}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \noalign{\vskip 0pt\begingroup\color[HTML]{192E42}\hrule height 0.8pt\endgroup\vskip 2pt}
-  \textcolor[HTML]{0C746D}{\textbf{Contrast}} & \textcolor[HTML]{0C746D}{\textbf{Difference [95\% CI]}} & \textcolor[HTML]{0C746D}{\textbf{Raw $p$}} & \textcolor[HTML]{0C746D}{\textbf{Holm $p$}} \\
+  \textcolor[HTML]{0C746D}{\textbf{Contrast}} & \textcolor[HTML]{0C746D}{\textbf{Difference [95\% CI]}} & \textcolor[HTML]{0C746D}{\textbf{Raw $P$}} & \textcolor[HTML]{0C746D}{\textbf{Holm $P$}} \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{0C746D}\hrule height 0.55pt\endgroup\vskip 2pt}
   Reset $-$ Frozen & $+15.33\ [10.67,20.00]$ & 0.00049 & 0.00195 \\
   Persistent $-$ Reset & $-6.44\ [-9.78,-2.89]$ & 0.01099 & 0.03296 \\
@@ -77,6 +79,7 @@ CUG retains the original source-anchor construction from the clean initial obser
   CUG $-$ Reset & $-0.89\ [-5.11,3.33]$ & 0.79053 & 0.79053 \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{192E42}\hrule height 0.65pt\endgroup\vskip 0pt}
 \end{tabular*}
+\irnote{SR@30, success rate within 30 replanning steps. CI, confidence interval. Raw $P$ values use two-sided sign flips.}
 \par
 \end{minipage}
 \end{insetPassage}
@@ -86,7 +89,7 @@ The bootstrap resamples whole streams by seed within each fixed shape; episodes 
 \end{insetPassage}
 
 \begin{insetPassage}
-\subsection{Segment Handling and Matched Mechanism Ablations}
+\subsection{Segment handling and matched mechanism ablations}
 \label{sec:segment-ablation}
 
 UG changes more than the merging switch. It estimates each segment's prediction-loss variance with 10 predictor-dropout passes, maps it to a non-monotonic weight relative to the buffer median, excludes weights below 0.05, and minimizes the normalized weighted loss. If all segments fall below threshold, a maximum-weight segment is retained. UG alone includes neither parameter-importance protection nor conditional restoration. Checkpoint, adaptable parameter subset, learning rates, recent-5 policy, optimizer construction, update frequency, and number of gradient steps are otherwise matched.
@@ -97,10 +100,11 @@ Disabling contiguous-segment merging also changes prediction windows: the merged
 \end{insetPassage}
 
 \begin{insetPassage}
-This controlled supplementary evaluation uses 24 episodes per stream, at most 20 MPC iterations, a fixed external visual clock, and per-episode seeding. Additional Monte Carlo RNG consumption is isolated from planning using \texttt{fork\_rng}; the original implementation shares the RNG stream. Consequently, these results are not an exact SR@30 reproduction. Three shapes and seeds 100/200 yield six matched streams and 144 episodes per method. Merged persistent AdaJEPA achieves 47/144 (32.6\%) versus 49/144 (34.0\%) for unmerged uniform adaptation. The difference is +1.39 points, with 95\% interval [-3.47,+6.94], raw $p=0.75$, and Holm $p=1.0$.
+This controlled supplementary evaluation uses 24 episodes per stream, at most 20 MPC iterations, a fixed external visual clock, and per-episode seeding. Additional Monte Carlo RNG consumption is isolated from planning using \texttt{fork\_rng}; the original implementation shares the RNG stream. Consequently, these results are not an exact SR@30 reproduction. Three shapes and seeds 100/200 yield six matched streams and 144 episodes per method. Merged persistent AdaJEPA achieves 47/144 (32.6\%) versus 49/144 (34.0\%) for unmerged uniform adaptation. The difference is +1.39 points, with 95\% interval [-3.47,+6.94], raw $P=0.75$, and Holm $P=1.0$.
 \end{insetPassage}
 
 \begin{insetPassage}
+Table~\ref{tab:segment-mechanism-subset} compares the eight variants on the same four streams.\par\nopagebreak
 \noindent\begin{minipage}{\linewidth}
 \csname @namedef\endcsname{@captype}{table}
 \small
@@ -128,11 +132,13 @@ This controlled supplementary evaluation uses 24 episodes per stream, at most 20
   CUG without restoration & 30/96 & 31.25\% \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{192E42}\hrule height 0.65pt\endgroup\vskip 0pt}
 \end{tabular*}
+\irnote{SR@20, success rate within 20 replanning steps. UG, uncertainty-guided weighting.}
 \par
 \end{minipage}
 \end{insetPassage}
 
 \begin{insetPassage}
+Table~\ref{tab:segment-mechanism-inference} reports the paired effects for the segmentation and weighting comparisons.\par\nopagebreak
 \noindent\begin{minipage}{\linewidth}
 \csname @namedef\endcsname{@captype}{table}
 \small
@@ -146,7 +152,7 @@ This controlled supplementary evaluation uses 24 episodes per stream, at most 20
 \renewcommand{\arraystretch}{1.14}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \noalign{\vskip 0pt\begingroup\color[HTML]{192E42}\hrule height 0.8pt\endgroup\vskip 2pt}
-  \textcolor[HTML]{0C746D}{\textbf{Contrast}} & \textcolor[HTML]{0C746D}{\textbf{Difference [95\% CI]}} & \textcolor[HTML]{0C746D}{\textbf{Raw $p$}} & \textcolor[HTML]{0C746D}{\textbf{Holm $p$}} \\
+  \textcolor[HTML]{0C746D}{\textbf{Contrast}} & \textcolor[HTML]{0C746D}{\textbf{Difference [95\% CI]}} & \textcolor[HTML]{0C746D}{\textbf{Raw $P$}} & \textcolor[HTML]{0C746D}{\textbf{Holm $P$}} \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{0C746D}\hrule height 0.55pt\endgroup\vskip 2pt}
   Uniform $-$ Merged (6 streams) & $+1.39\ [-3.47,6.94]$ & 0.75 & 1.0 \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{D4DFE4}\hrule height 0.45pt\endgroup\vskip 2pt}
@@ -158,6 +164,7 @@ This controlled supplementary evaluation uses 24 episodes per stream, at most 20
   CUG $-$ CUG without restoration & $-2.08\ [-6.25,2.08]$ & 0.75 & 1.0 \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{192E42}\hrule height 0.65pt\endgroup\vskip 0pt}
 \end{tabular*}
+\irnote{CI, confidence interval. UG, uncertainty-guided weighting. Differences are in percentage points. The first contrast uses six streams and the others use four.}
 \par
 \end{minipage}
 \end{insetPassage}
@@ -167,7 +174,7 @@ The 11-contrast family also includes the supplementary CUG-versus-merged, merged
 \end{insetPassage}
 
 \begin{insetPassage}
-\subsection{Measured Online Computational Cost}
+\subsection{Measured online computational cost}
 \label{sec:online-cost}
 
 Timing uses the original SR@30 runs on an NVIDIA RTX 5080 (16 GB), aggregating the observed online-step distributions. Adaptation timings and planning-plus-adaptation timings exclude full environment simulation, model loading, and the separate probe/branch evaluations. They are operational measurements along each method's own trajectories, not a shared-input microbenchmark. Table~\ref{tab:online-cost} reports the median and 95th percentile, together with peak allocated GPU memory.
@@ -194,6 +201,7 @@ Timing uses the original SR@30 runs on an NVIDIA RTX 5080 (16 GB), aggregating t
   CoTTA-style WM & 10,921 & 0.4030 / 0.4360 & 1.1466 / 1.1878 & 2966 \\
 \noalign{\vskip 2pt\begingroup\color[HTML]{192E42}\hrule height 0.65pt\endgroup\vskip 0pt}
 \end{tabular*}
+\irnote{P95, 95th percentile. MiB, mebibytes. WM, world model. CoTTA, continual test-time adaptation. SR@30, success rate within 30 replanning steps.}
 \par
 \end{minipage}
 \end{insetPassage}
@@ -203,11 +211,9 @@ CUG's planning-plus-adaptation median is 30.8\% higher than that of persistent A
 \end{insetPassage}
 
 \begin{insetPassage}
-\subsection{Original Exploratory Temporal Diagnostics}
+\subsection{Exploratory temporal diagnostics}
 \label{sec:original-temporal-diagnostics}
 
 The following original results are relocated from the main text without changing their values. In this subsection, AdaJEPA denotes the naive persistent baseline used in the original nine-method matrix.
 \input{original_temporal_diagnostics.tex}
 \end{insetPassage}
-
-
