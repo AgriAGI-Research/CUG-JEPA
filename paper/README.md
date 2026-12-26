@@ -1,6 +1,6 @@
 # CUG-JEPA manuscript
 
-**CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts** is a preprint by Siyu He, Zonghui Wang, Jinming Pan & Yefeng Yang (Zhejiang University). The 21-page PDF includes the references and appendices. The manuscript may change before publication.
+**CUG-JEPA: Continual Test-Time Adaptation of Latent World Models under Visual Condition Shifts** is a preprint by Siyu He, Zonghui Wang, Jinming Pan & Yefeng Yang (Zhejiang University). The 32-page IR-v2 PDF includes the references and appendices. The manuscript may change before publication.
 
 ## Task batches in r3
 
@@ -10,9 +10,9 @@ Figure 3(c) shows the reversal in success rates. Section 5 counts every run once
 
 ## Availability
 
-The public preprint includes author details and links to the code and project page. Use `CUG-JEPA.pdf`, `source/` or `CUG-JEPA_r3_Overleaf.zip`. See `SHA256SUMS` for the PDF and archive hashes. The files in `QA/` and `RECORD_zh.md` document the earlier r3 review copy.
+The public preprint includes author details and links to the code and project page. Read `CUG-JEPA.pdf` for IR-v2. The files in `source/` and `CUG-JEPA_r3_Overleaf.zip` build the earlier r3 version. See `SHA256SUMS` for the PDF and archive hashes. The files in `QA/` and `RECORD_zh.md` document the earlier r3 review copy.
 
-## Build the PDF
+## Build the earlier r3 PDF
 
 Run these commands from the repository root with Tectonic 0.17.0.
 
